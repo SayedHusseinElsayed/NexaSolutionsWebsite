@@ -347,12 +347,104 @@
     render();
   });
 
+  /* ---------- Course player: <div data-course="bexa"> — every tutorial of a product as lessons ---------- */
+  document.querySelectorAll('[data-course]').forEach(function (box) {
+    var key = box.getAttribute('data-course');
+    var lessons = (D.videos || []).filter(function (v) { return v.product === key && v.type === 'tutorial' && (v.drive || v.youtube || v.src); });
+    if (!lessons.length) { box.remove(); return; }
+    var store = 'nexa-watched-' + key, watched = {};
+    try { watched = JSON.parse(localStorage.getItem(store) || '{}') || {}; } catch (e) { watched = {}; }
+    function saveWatched() { try { localStorage.setItem(store, JSON.stringify(watched)); } catch (e) {} }
+    function idOf(v) { return v.drive || v.youtube || v.src; }
+    function thumbOf(v) { return v.poster || (v.youtube ? 'https://i.ytimg.com/vi/' + v.youtube + '/hqdefault.jpg' : v.drive ? 'https://drive.google.com/thumbnail?id=' + v.drive + '&sz=w1280' : ''); }
+    function shortTitle(v) { return v.title.replace(/^الدرس \d+:\s*/, ''); }
+    var chapters = [], byName = {};
+    lessons.forEach(function (v, i) {
+      var c = v.chapter || 'الدروس';
+      if (!byName[c]) { byName[c] = { name: c, items: [] }; chapters.push(byName[c]); }
+      byName[c].items.push(i);
+    });
+    // Number the lessons in the order they are listed (chapter by chapter).
+    var ordered = [];
+    chapters.forEach(function (c) { c.items = c.items.map(function (i) { ordered.push(lessons[i]); return ordered.length - 1; }); });
+    lessons = ordered;
+    box.className = 'course reveal';
+    box.innerHTML =
+      '<div class="course-main">' +
+        '<div class="course-player"></div>' +
+        '<div class="course-now"><div><span class="course-count"></span><h3></h3></div>' +
+          '<div class="course-nav"><button type="button" class="btn btn-ghost btn-sm" data-step="-1" aria-label="الدرس السابق">' + icon('arrow', 'flip') + ' السابق</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-step="1" aria-label="الدرس التالي">التالي ' + icon('arrow') + '</button></div></div>' +
+      '</div>' +
+      '<aside class="course-list" aria-label="قائمة الدروس">' +
+        '<div class="course-list-head"><b>' + lessons.length + ' درس</b><span class="course-progress"></span></div>' +
+        '<div class="course-scroll">' + chapters.map(function (c) {
+          return '<div class="course-chapter"><h4>' + esc(c.name) + '</h4><ol>' + c.items.map(function (i) {
+            var v = lessons[i];
+            return '<li><button type="button" class="lesson" data-lesson="' + i + '"><span class="num">' + (i + 1) + '</span>' +
+              '<span class="lt">' + esc(shortTitle(v)) + '</span><span class="done" aria-label="تمت المشاهدة">' + icon('check') + '</span></button></li>';
+          }).join('') + '</ol></div>';
+        }).join('') + '</div>' +
+      '</aside>';
+    var player = box.querySelector('.course-player'), cur = 0;
+    function progress() {
+      var n = lessons.filter(function (v) { return watched[idOf(v)]; }).length;
+      box.querySelector('.course-progress').textContent = n ? 'شاهدت ' + n + ' من ' + lessons.length : '';
+      box.querySelectorAll('.lesson').forEach(function (b) { b.classList.toggle('is-done', !!watched[idOf(lessons[+b.getAttribute('data-lesson')])]); });
+    }
+    function embed(v) {
+      return v.youtube
+        ? '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.youtube) + '?autoplay=1&rel=0" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+        : v.drive
+        ? '<iframe src="https://drive.google.com/file/d/' + esc(v.drive) + '/preview" title="' + esc(v.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>'
+        : '<video src="' + esc(v.src) + '" controls autoplay playsinline></video>';
+    }
+    // Show a poster first and load the (heavy) player only when the visitor presses play.
+    function select(i, play) {
+      cur = (i + lessons.length) % lessons.length;
+      var v = lessons[cur];
+      box.querySelector('.course-count').textContent = 'الدرس ' + (cur + 1) + ' من ' + lessons.length + (v.chapter ? ' · ' + v.chapter : '');
+      box.querySelector('.course-now h3').textContent = shortTitle(v);
+      box.querySelectorAll('.lesson').forEach(function (b) { var on = +b.getAttribute('data-lesson') === cur; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      if (play) {
+        player.innerHTML = embed(v);
+        watched[idOf(v)] = 1; saveWatched(); progress();
+      } else {
+        var t = thumbOf(v);
+        player.innerHTML = '<button type="button" class="course-poster" aria-label="شغّل: ' + esc(v.title) + '">' +
+          (t ? '<img src="' + esc(t) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+          '<span class="play"><span>' + icon('play') + '</span></span></button>';
+      }
+      var a = box.querySelector('.lesson.active'), sc = box.querySelector('.course-scroll');
+      if (a && sc) sc.scrollTop = a.offsetTop - sc.offsetTop - sc.clientHeight / 2 + a.clientHeight / 2;
+    }
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('.course-poster')) { select(cur, true); return; }
+      var l = e.target.closest('.lesson');
+      if (l) { select(+l.getAttribute('data-lesson'), true); if (innerWidth < 900) player.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      var s = e.target.closest('[data-step]');
+      if (s) select(cur + +s.getAttribute('data-step'), true);
+    });
+    // bexa#lesson-8 opens lesson 8 and brings the player into view.
+    function fromHash() {
+      var m = /^#lesson-(\d+)$/.exec(location.hash), n = m ? +m[1] - 1 : -1;
+      if (n < 0 || n >= lessons.length) return;
+      select(n, false);
+      box.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    select(0, false);
+    progress();
+    fromHash();
+    window.addEventListener('load', fromHash);   // again once the images above have their size
+    window.addEventListener('hashchange', fromHash);
+  });
+
   var videos = D.videos || [];
   document.querySelectorAll('[data-videos]').forEach(function (grid) {
     var only = grid.getAttribute('data-videos');     // '', 'bexa', 'foodexa', 'storexa'
     var limit = +grid.getAttribute('data-limit') || 0;
     var filterBar = grid.previousElementSibling && grid.previousElementSibling.classList.contains('filters') ? grid.previousElementSibling : null;
-    var state = { product: only || 'all', type: 'all' };
+    var state = { product: only || 'all', type: grid.getAttribute('data-type') || 'all' };
     function render() {
       var list = videos.map(function (v, i) { return [v, i]; }).filter(function (p) {
         return (state.product === 'all' || p[0].product === state.product) && (state.type === 'all' || p[0].type === state.type);

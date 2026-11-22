@@ -21,11 +21,11 @@ window.NEXA = {
   products: {
     bexa:    { name: 'Bexa POS', ar: 'بيكسا', page: 'bexa.html',    logo: 'assets/img/brand/bexa.svg',    color: 'bexa',
       tagline: 'برنامج كاشير ومخزون وحسابات عربي — يعمل بدون إنترنت ودفعة واحدة',
-      // Free trial download: the signed installer on the updates server (the same file
+      // Free trial download: the published installer on the updates server (the same file
       // the app's auto-update uses). Update url + file + version + size after every `npm run release`.
       trial: {
-        url: 'https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.10.exe',
-        file: 'Bexa-Setup-1.3.10.exe', version: '1.3.10', size: '194 MB', days: 7,
+        url: 'https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.12.exe',
+        file: 'Bexa-Setup-1.3.12.exe', version: '1.3.12', size: '194 MB', days: 7,
         login: [['اسم المستخدم', 'admin'], ['كلمة المرور', 'admin123']],
         steps: [
           'اضغط «تحميل النسخة التجريبية» والملف هيتحمّل على جهازك على طول.',
@@ -69,30 +69,30 @@ window.NEXA = {
     { product: 'bexa', type: 'promo', title: 'Bexa — ريل قصير', desc: 'أهم مميزات Bexa في أقل من دقيقة.', src: 'assets/video/bexa-reel.mp4', poster: 'assets/video/bexa-reel.webp', duration: '0:46', portrait: true },
 
     // ---- Bexa POS tutorials — played from the public Google Drive folder "Nexa POS شرح" ----
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 1: شاشة الدخول ولوحة التحكم', drive: '1wnDxSZ5Cr93FestKjkLP6N4q3SIwVRyT' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 2: لوحة التحكم وشاشة المبيعات', drive: '1_Lc0kw9N2DVZ0q2aBKUx2Mz0joUTDQCP' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 3: شاشة المبيعات (1)', drive: '1fCyZPmZSFASYiyiHvslTygxokPFxMAh3' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 4: شاشة المبيعات (2)', drive: '1Bx4yLmrV9RRlluCScBrfKdLbqN86YlmD' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 5: شاشة المبيعات (3)', drive: '1M3e8Q8NMFCdlknWbYPwNxG4Il7CXBqJm' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 6: شاشة المبيعات (4)', drive: '1M_DHpni2IZoYRmNHjngri2wC37P7SxvH' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 7: شاشة المبيعات (5)', drive: '1mg8ejX422rvKB9AtEjgcXht4-1e7iOw9' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 8: المشتريات', drive: '1ouGoZNNagdCQou4iHnR0mgv74Kz8cEN-' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 9: المرتجعات', drive: '1slzSkqUknhsmc0oSzQg0cn_ocQk3A__Z' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 10: المنتجات (1)', drive: '1UCvV2OHSFEe4kTXsLnqwhT51rrDMnUjT' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 11: المنتجات (2)', drive: '1gvr4sVNltiXHFEyK5tfXThOsxikNTSAp' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 12: المنتجات (3)', drive: '1PFFp8PlqdOYUtVoOHuuXPvCUSoYBnMEN' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 13: حركة المخزون', drive: '1B2SyAB6v4AdT-xSbktwVVlJCzSiPttCL' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 14: الفئات والأقسام', drive: '1xqz27DdF3Q0qED4bBdhqc15E3QpMN1IP' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 15: العروض الترويجية', drive: '1qnwKezvyDNWBVJUnYA0N3WWFI0Q-JdsK' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 16: العملاء والذمم', drive: '1pFob-ui78Ad0opQ22QlNZKd2_XXsP2DD' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 17: الموردون والمستحقات', drive: '1SFBdUxZFUGN6RGwOYW-3gqeHppYD9seG' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 18: المصروفات', drive: '1DCTYQ7XIW2pdyVcbSh7JAXTit-zqlf03' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 19: التقارير', drive: '1tz1sYo6iiqn_nhCD4A__6VevBTayQZWv' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 20: المستخدمون والصلاحيات', drive: '1feZmRPBfONVp7C5jvxsArxtkq7SXcEPd' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 21: سجل الأنشطة', drive: '1wNWA8xvzBExpn0tJUTO1g51tTkwhO9fZ' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 22: إعدادات النظام', drive: '1RneXduPNk1PZKqOxCxUxDeWzkPEqVKt3' },
-    { product: 'bexa', type: 'tutorial', title: 'الدرس 23: إعدادات الفاتورة', drive: '1dWUUlt4_yITjnLlZdAP__D0DzoVAuHp0' },
-    { product: 'bexa', type: 'tutorial', title: 'شاشة المبيعات — شرح شامل', drive: '1jPwN3POcrbMF7f0HcFnoIpL5M7UyVeBd' }
+    { product: 'bexa', type: 'tutorial', chapter: 'البداية', title: 'الدرس 1: شاشة الدخول ولوحة التحكم', drive: '1wnDxSZ5Cr93FestKjkLP6N4q3SIwVRyT' },
+    { product: 'bexa', type: 'tutorial', chapter: 'البداية', title: 'الدرس 2: لوحة التحكم وشاشة المبيعات', drive: '1_Lc0kw9N2DVZ0q2aBKUx2Mz0joUTDQCP' },
+    { product: 'bexa', type: 'tutorial', chapter: 'شاشة المبيعات', title: 'الدرس 3: شاشة المبيعات (1)', drive: '1fCyZPmZSFASYiyiHvslTygxokPFxMAh3' },
+    { product: 'bexa', type: 'tutorial', chapter: 'شاشة المبيعات', title: 'الدرس 4: شاشة المبيعات (2)', drive: '1Bx4yLmrV9RRlluCScBrfKdLbqN86YlmD' },
+    { product: 'bexa', type: 'tutorial', chapter: 'شاشة المبيعات', title: 'الدرس 5: شاشة المبيعات (3)', drive: '1M3e8Q8NMFCdlknWbYPwNxG4Il7CXBqJm' },
+    { product: 'bexa', type: 'tutorial', chapter: 'شاشة المبيعات', title: 'الدرس 6: شاشة المبيعات (4)', drive: '1M_DHpni2IZoYRmNHjngri2wC37P7SxvH' },
+    { product: 'bexa', type: 'tutorial', chapter: 'شاشة المبيعات', title: 'الدرس 7: شاشة المبيعات (5)', drive: '1mg8ejX422rvKB9AtEjgcXht4-1e7iOw9' },
+    { product: 'bexa', type: 'tutorial', chapter: 'المشتريات والمرتجعات', title: 'الدرس 8: المشتريات', drive: '1ouGoZNNagdCQou4iHnR0mgv74Kz8cEN-' },
+    { product: 'bexa', type: 'tutorial', chapter: 'المشتريات والمرتجعات', title: 'الدرس 9: المرتجعات', drive: '1slzSkqUknhsmc0oSzQg0cn_ocQk3A__Z' },
+    { product: 'bexa', type: 'tutorial', chapter: 'المنتجات والمخزون', title: 'الدرس 10: المنتجات (1)', drive: '1UCvV2OHSFEe4kTXsLnqwhT51rrDMnUjT' },
+    { product: 'bexa', type: 'tutorial', chapter: 'المنتجات والمخزون', title: 'الدرس 11: المنتجات (2)', drive: '1gvr4sVNltiXHFEyK5tfXThOsxikNTSAp' },
+    { product: 'bexa', type: 'tutorial', chapter: 'المنتجات والمخزون', title: 'الدرس 12: المنتجات (3)', drive: '1PFFp8PlqdOYUtVoOHuuXPvCUSoYBnMEN' },
+    { product: 'bexa', type: 'tutorial', chapter: 'المنتجات والمخزون', title: 'الدرس 13: حركة المخزون', drive: '1B2SyAB6v4AdT-xSbktwVVlJCzSiPttCL' },
+    { product: 'bexa', type: 'tutorial', chapter: 'المنتجات والمخزون', title: 'الدرس 14: الفئات والأقسام', drive: '1xqz27DdF3Q0qED4bBdhqc15E3QpMN1IP' },
+    { product: 'bexa', type: 'tutorial', chapter: 'المنتجات والمخزون', title: 'الدرس 15: العروض الترويجية', drive: '1qnwKezvyDNWBVJUnYA0N3WWFI0Q-JdsK' },
+    { product: 'bexa', type: 'tutorial', chapter: 'العملاء والموردون والمصروفات', title: 'الدرس 16: العملاء والذمم', drive: '1pFob-ui78Ad0opQ22QlNZKd2_XXsP2DD' },
+    { product: 'bexa', type: 'tutorial', chapter: 'العملاء والموردون والمصروفات', title: 'الدرس 17: الموردون والمستحقات', drive: '1SFBdUxZFUGN6RGwOYW-3gqeHppYD9seG' },
+    { product: 'bexa', type: 'tutorial', chapter: 'العملاء والموردون والمصروفات', title: 'الدرس 18: المصروفات', drive: '1DCTYQ7XIW2pdyVcbSh7JAXTit-zqlf03' },
+    { product: 'bexa', type: 'tutorial', chapter: 'التقارير والإدارة والإعدادات', title: 'الدرس 19: التقارير', drive: '1tz1sYo6iiqn_nhCD4A__6VevBTayQZWv' },
+    { product: 'bexa', type: 'tutorial', chapter: 'التقارير والإدارة والإعدادات', title: 'الدرس 20: المستخدمون والصلاحيات', drive: '1feZmRPBfONVp7C5jvxsArxtkq7SXcEPd' },
+    { product: 'bexa', type: 'tutorial', chapter: 'التقارير والإدارة والإعدادات', title: 'الدرس 21: سجل الأنشطة', drive: '1wNWA8xvzBExpn0tJUTO1g51tTkwhO9fZ' },
+    { product: 'bexa', type: 'tutorial', chapter: 'التقارير والإدارة والإعدادات', title: 'الدرس 22: إعدادات النظام', drive: '1RneXduPNk1PZKqOxCxUxDeWzkPEqVKt3' },
+    { product: 'bexa', type: 'tutorial', chapter: 'التقارير والإدارة والإعدادات', title: 'الدرس 23: إعدادات الفاتورة', drive: '1dWUUlt4_yITjnLlZdAP__D0DzoVAuHp0' },
+    { product: 'bexa', type: 'tutorial', chapter: 'شاشة المبيعات', title: 'شاشة المبيعات — شرح شامل', drive: '1jPwN3POcrbMF7f0HcFnoIpL5M7UyVeBd' }
 
     // Other sources:
     //   youtube: 'VIDEO_ID'   → { product: 'bexa', type: 'tutorial', title: '...', youtube: 'dQw4w9WgXcQ' }
