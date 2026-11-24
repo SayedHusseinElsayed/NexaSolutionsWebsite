@@ -14,8 +14,8 @@
 صفحة المنتج: https://nexamasr.com/bexa
 
 ## تحميل النسخة التجريبية من Bexa POS
-- رابط التحميل المباشر (من غير حساب جوجل): https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.12.exe
-- الملف: Bexa-Setup-1.3.12.exe — الإصدار 1.3.12 — Windows 10/11 64-bit
+- رابط التحميل المباشر (من غير حساب جوجل): https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.14.exe
+- الملف: Bexa-Setup-1.3.14.exe — الإصدار 1.3.14 — Windows 10/11 64-bit
 - مدة التجربة: 7 أيام مجاناً بكل المميزات
 - بيانات الدخول التجريبية: اسم المستخدم: admin، كلمة المرور: admin123
 - خطوات التثبيت:

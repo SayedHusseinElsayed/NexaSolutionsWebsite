@@ -24,8 +24,8 @@ window.NEXA = {
       // Free trial download: the published installer on the updates server (the same file
       // the app's auto-update uses). Update url + file + version + size after every `npm run release`.
       trial: {
-        url: 'https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.12.exe',
-        file: 'Bexa-Setup-1.3.12.exe', version: '1.3.12', size: '194 MB', days: 7,
+        url: 'https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.14.exe',
+        file: 'Bexa-Setup-1.3.14.exe', version: '1.3.14', size: '194 MB', days: 7,
         login: [['اسم المستخدم', 'admin'], ['كلمة المرور', 'admin123']],
         steps: [
           'اضغط «تحميل النسخة التجريبية» والملف هيتحمّل على جهازك على طول.',
