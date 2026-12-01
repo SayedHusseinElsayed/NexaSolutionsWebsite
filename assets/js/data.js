@@ -179,6 +179,11 @@ window.NEXA = {
     { name: 'Lool', type: 'ملابس', product: 'bexa' },
     { name: 'Teacherone', type: 'ملابس', product: 'bexa' },
     { name: 'الهادي للمنظفات', type: 'منظفات', product: 'bexa' },
-    { name: 'المختار للتشطيبات', type: 'تشطيبات', product: 'bexa' }
+    { name: 'المختار للتشطيبات', type: 'تشطيبات', product: 'bexa' },
+    { name: 'المزدلفة', type: 'حدايد وأدوات صحية', product: 'bexa' },
+    { name: 'Joury Boutique', type: 'أدوات منزلية', product: 'bexa' },
+    { name: 'LAMA ADLY', type: 'ملابس', product: 'bexa' },
+    { name: 'محمد السيد للإضاءة الحديثة', type: 'أدوات إضاءة', product: 'bexa' },
+    { name: 'M&H', type: 'محل تجاري', product: 'bexa' }
   ]
 };
