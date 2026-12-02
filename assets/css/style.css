@@ -317,6 +317,8 @@ ul.ticks li::before {
 .filter img { width: 22px; height: 22px; }
 .filter:hover { border-color: var(--ink-2); }
 .filter.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filter .filter-count { font-size: 12px; font-weight: 700; background: var(--line); color: var(--ink-2); border-radius: 999px; padding: 1px 8px; }
+.filter.active .filter-count { background: rgba(255,255,255,.18); color: #fff; }
 
 /* ---------- Modal (video / image) ---------- */
 .modal { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(6, 10, 20, .88); backdrop-filter: blur(6px); }

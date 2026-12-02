@@ -244,7 +244,7 @@ if (home.includes(start) && home.includes(end)) {
 // --- sitemap ---
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
-  ['', '1.0'], ['bexa', '0.9'], ['foodexa', '0.9'], ['storexa', '0.9'], ['solutions', '0.8'],
+  ['', '1.0'], ['bexa', '0.9'], ['foodexa', '0.9'], ['storexa', '0.9'], ['customers', '0.8'], ['solutions', '0.8'],
   ...SOLUTIONS.map((s) => [s.slug, '0.8']),
   ['updates', '0.6'], ['videos', '0.6']
 ];

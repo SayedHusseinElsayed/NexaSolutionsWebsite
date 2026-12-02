@@ -77,6 +77,7 @@
     ['foodexa.html', 'Foodexa', 'foodexa'],
     ['storexa.html', 'Storexa', 'storexa'],
     ['videos.html', 'الفيديوهات', 'videos'],
+    ['customers.html', 'عملاؤنا', 'customers'],
     ['updates.html', 'التحديثات', 'updates'],
     ['index.html#about', 'من نحن', 'about']
   ];
@@ -97,10 +98,10 @@
     mobile.innerHTML =
       '<a href="index.html">الرئيسية</a>' +
       Object.keys(P).map(function (k) { return '<a href="' + P[k].page + '"><img src="' + P[k].logo + '" alt="">' + P[k].name + '</a>'; }).join('') +
-      '<hr><a href="videos.html">' + icon('play') + 'الفيديوهات والشروحات</a>' +
+      '<hr><a href="customers.html">' + icon('users') + 'عملاؤنا</a>' +
+      '<a href="videos.html">' + icon('play') + 'الفيديوهات والشروحات</a>' +
       '<a href="updates.html">' + icon('sparkles') + 'آخر التحديثات</a>' +
       '<a href="solutions.html">' + icon('store') + 'حلول حسب النشاط</a>' +
-      '<a href="index.html#customers">' + icon('users') + 'عملاؤنا</a>' +
       '<a href="index.html#about">' + icon('heart') + 'من نحن</a>' +
       '<a class="btn btn-wa btn-block" href="' + wa('مرحباً Nexa Solutions، أريد الاستفسار عن منتجاتكم') + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'كلمنا على واتساب</a>' +
       '<a class="btn btn-ghost btn-block" href="tel:' + D.phone + '">' + icon('phone') + D.phone + '</a>';
@@ -129,7 +130,7 @@
         '<a href="' + D.facebook + '" target="_blank" rel="noopener" aria-label="فيسبوك">' + icon('facebook') + '</a>' +
         '<a href="tel:' + D.phone + '" aria-label="اتصل بنا">' + icon('phone') + '</a></div></div>' +
         '<div><h4>منتجاتنا</h4><ul>' + Object.keys(P).map(function (k) { return '<li><a href="' + P[k].page + '">' + P[k].name + '</a></li>'; }).join('') + '</ul></div>' +
-        '<div><h4>روابط</h4><ul><li><a href="videos.html">الفيديوهات والشروحات</a></li><li><a href="solutions.html">حلول حسب النشاط</a></li><li><a href="updates.html">آخر التحديثات</a></li><li><a href="index.html#customers">عملاؤنا</a></li><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li></ul></div>' +
+        '<div><h4>روابط</h4><ul><li><a href="videos.html">الفيديوهات والشروحات</a></li><li><a href="solutions.html">حلول حسب النشاط</a></li><li><a href="updates.html">آخر التحديثات</a></li><li><a href="customers.html">عملاؤنا</a></li><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li></ul></div>' +
         '<div><h4>تواصل معنا</h4><ul><li><a href="tel:' + D.phone + '" dir="ltr">' + D.phone + '</a></li>' +
         (D.email ? '<li><a href="mailto:' + D.email + '">' + D.email + '</a></li>' : '') +
         '<li>' + D.address + '</li><li><a href="' + wa() + '" target="_blank" rel="noopener">واتساب</a></li></ul></div>' +
@@ -478,9 +479,30 @@
     var wrap = grid.closest('[data-customers-wrap]');
     if (!list.length) { if (wrap) wrap.classList.add('no-customers'); grid.remove(); return; }
     var only = grid.getAttribute('data-customers');   // '' = all, or a product key
-    if (only) list = list.filter(function (c) { return [].concat(c.product).indexOf(only) > -1; });
+    var uses = function (c, k) { return [].concat(c.product).indexOf(k) > -1; };
+    if (only) list = list.filter(function (c) { return uses(c, only); });
+    var num = function (n) { return new Intl.NumberFormat('ar-EG').format(n); };
     var counter = document.querySelector('[data-customers-count]');
-    if (counter) counter.textContent = new Intl.NumberFormat('ar-EG').format(list.length);
+    if (counter) counter.textContent = num(list.length);
+    var all = list;
+    // customers.html: product filter bar above the grid, with a count on each button.
+    var bar = grid.hasAttribute('data-filterable') && grid.previousElementSibling && grid.previousElementSibling.classList.contains('filters') ? grid.previousElementSibling : null;
+    if (bar) {
+      bar.querySelectorAll('.filter').forEach(function (b) {
+        var v = b.getAttribute('data-val');
+        var n = v === 'all' ? all.length : all.filter(function (c) { return uses(c, v); }).length;
+        if (!n) { b.remove(); return; }
+        b.insertAdjacentHTML('beforeend', ' <small class="filter-count">' + num(n) + '</small>');
+      });
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('.filter'); if (!b) return;
+        var v = b.getAttribute('data-val');
+        bar.querySelectorAll('.filter').forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        draw(v === 'all' ? all : all.filter(function (c) { return uses(c, v); }));
+        observe(grid);   // new cards fade in like the first ones
+      });
+    }
+    function draw(list) {
     grid.innerHTML = list.map(function (c, i) {
       var words = (c.name || '?').trim().split(/\s+/).filter(function (w) { return !/^(ال)?(مطعم|سوبر|ماركت|محل)$/.test(w); });
       var initials = (words[0] || c.name || '?').replace(/^ال/, '').charAt(0).toUpperCase();
@@ -492,6 +514,11 @@
         (c.quote ? '<blockquote>' + esc(c.quote) + '</blockquote>' : '');
       return c.link ? '<a class="customer reveal" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="customer reveal">' + inner + '</div>';
     }).join('');
+    }
+    draw(all);
+    var q = bar && new URLSearchParams(location.search).get('product');
+    var qb = q && bar.querySelector('.filter[data-val="' + q + '"]');
+    if (qb) qb.click();
   });
 
   /* ---------- Contact form → WhatsApp ---------- */
