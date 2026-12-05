@@ -24,8 +24,8 @@ window.NEXA = {
       // Free trial download: the published installer on the updates server (the same file
       // the app's auto-update uses). Update url + file + version + size after every `npm run release`.
       trial: {
-        url: 'https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.22.exe',
-        file: 'Bexa-Setup-1.3.22.exe', version: '1.3.22', size: '194 MB', days: 7,
+        url: 'https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.30.exe',
+        file: 'Bexa-Setup-1.3.30.exe', version: '1.3.30', size: '194 MB', days: 7,
         login: [['اسم المستخدم', 'admin'], ['كلمة المرور', 'admin123']],
         steps: [
           'اضغط «تحميل النسخة التجريبية» والملف هيتحمّل على جهازك على طول.',
@@ -184,6 +184,9 @@ window.NEXA = {
     { name: 'Joury Boutique', type: 'أدوات منزلية', product: 'bexa' },
     { name: 'LAMA ADLY', type: 'ملابس', product: 'bexa' },
     { name: 'محمد السيد للإضاءة الحديثة', type: 'أدوات إضاءة', product: 'bexa' },
-    { name: 'M&H', type: 'محل تجاري', product: 'bexa' }
+    { name: 'M&H', type: 'محل تجاري', product: 'bexa' },
+    { name: 'Fatma Modesty', type: 'ملابس', product: 'bexa' },
+    { name: 'مكتبة المكتبة', type: 'مكتبة', product: 'bexa' },
+    { name: 'سوبر ماركت الحلواني', type: 'سوبر ماركت', product: 'bexa' }
   ]
 };
