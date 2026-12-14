@@ -227,6 +227,9 @@ window.NEXA = {
     { name: 'M&H', type: 'محل تجاري', product: 'bexa' },
     { name: 'Fatma Modesty', type: 'ملابس', product: 'bexa' },
     { name: 'مكتبة المكتبة', type: 'مكتبة', product: 'bexa' },
-    { name: 'سوبر ماركت الحلواني', type: 'سوبر ماركت', product: 'bexa' }
+    { name: 'سوبر ماركت الحلواني', type: 'سوبر ماركت', product: 'bexa' },
+    { name: 'طبعة xr print', type: 'طباعة', product: 'bexa' },
+    { name: 'سمايلي بيتس شوب', type: 'مستلزمات حيوانات أليفة', product: 'bexa' },
+    { name: 'Pretty', type: 'محل تجاري', product: 'bexa' }
   ]
 };
