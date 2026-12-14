@@ -205,7 +205,7 @@ window.NEXA = {
        quote: 'رأي العميل' (optional), link: 'https://...' (optional) }
      --------------------------------------------------------------------- */
   customers: [
-    { name: 'الأسمر للأثاث', type: 'أثاث ومفروشات', product: ['bexa', 'storexa'], logo: 'assets/img/customers/al-asmar.webp' },
+    { name: 'الأسمر للأثاث', type: 'أثاث ومفروشات', product: ['bexa', 'storexa'] },
     { name: 'مطعم بركة', type: 'مطعم', product: 'foodexa', city: 'العاشر من رمضان' },
     { name: 'أرينا كافيه ومطعم', type: 'كافيه ومطعم', product: 'foodexa' },
     { name: 'أرينا لاونج', type: 'كافيه', product: 'foodexa' },
