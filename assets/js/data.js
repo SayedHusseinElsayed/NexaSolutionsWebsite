@@ -231,5 +231,14 @@ window.NEXA = {
     { name: 'طبعة xr print', type: 'طباعة', product: 'bexa' },
     { name: 'سمايلي بيتس شوب', type: 'مستلزمات حيوانات أليفة', product: 'bexa' },
     { name: 'Pretty', type: 'محل تجاري', product: 'bexa' }
+  ],
+
+  /* Icon on each customer card, picked from the business type (first match wins;
+     no match = store). Icon names are the keys of ICONS in main.js. */
+  customerIcons: [
+    ['مطعم', 'utensils'], ['كافيه', 'coffee'], ['سوبر ماركت|بقالة|ماركت', 'cart'],
+    ['مكتب', 'book'], ['ملابس|بوتيك|عرايس', 'shirt'], ['أثاث|مفروشات', 'sofa'],
+    ['إضاءة|اضاءة', 'bulb'], ['حيوانات', 'paw'], ['منظفات', 'droplet'],
+    ['حدايد|صحية|سباكة', 'wrench'], ['تشطيبات', 'roller'], ['منزلية', 'home'], ['طباعة|مطبعة', 'printer']
   ]
 };

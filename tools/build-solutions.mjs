@@ -70,11 +70,17 @@ function customersFor(s) {
     s.customerTypes.some((t) => (c.type || '').includes(t) || c.name.includes(t)));
 }
 
+// Same card as main.js draws (icon from D.customerIcons; <i data-i> becomes an icon in the browser).
 function customerCard(c, product) {
+  const t = `${c.type || ''} ${c.name}`;
+  const ico = ((D.customerIcons || []).find(([re]) => new RegExp(re).test(t)) || [, 'store'])[1];
   const logo = c.logo
-    ? `<div class="logo-box"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="64" height="64" loading="lazy"></div>`
-    : `<div class="logo-box"><span class="initials t-${product}">${esc([...c.name.replace(/^(ال)/, '')][0])}</span></div>`;
-  return `<div class="customer reveal">${logo}<div><h3>${esc(c.name)}</h3><p>${esc(c.type)}${c.city ? ' — ' + esc(c.city) : ''}</p></div></div>`;
+    ? `<img src="${esc(c.logo)}" alt="${esc(c.name)}" width="54" height="54" loading="lazy">`
+    : `<span class="cust-ico"><i data-i="${ico}"></i></span>`;
+  const where = (c.type ? `<span>${esc(c.type)}</span>` : '') + (c.city ? `<span class="city"><i data-i="pin"></i>${esc(c.city)}</span>` : '');
+  return `<div class="customer t-${product} reveal"><span class="cust-bg"><i data-i="${ico}"></i></span>` +
+    `<div class="cust-top"><div class="logo-box">${logo}</div><div class="chips"><span class="chip ${product}">${esc(P[product].name)}</span></div></div>` +
+    `<div><h3>${esc(c.name)}</h3><div class="where">${where}</div></div></div>`;
 }
 
 const breadcrumb = (items) => ({

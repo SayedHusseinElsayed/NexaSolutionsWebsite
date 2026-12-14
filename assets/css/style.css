@@ -335,18 +335,38 @@ ul.ticks li::before {
 
 /* ---------- Customers ---------- */
 .customers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-.customer { padding: 24px; border-radius: 20px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
-.customer .logo-box { height: 64px; display: flex; align-items: center; }
-.customer .logo-box img { width: 64px; height: 64px; object-fit: cover; border-radius: 16px; }
-.customer .initials { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; font-weight: 800; font-size: 28px; color: #fff; background: linear-gradient(135deg, var(--ink-2), var(--ink)); }
-.customer .initials.t-bexa { background: linear-gradient(135deg, var(--bexa-2), var(--bexa)); }
-.customer .initials.t-foodexa { background: linear-gradient(135deg, var(--foodexa-2), var(--foodexa)); }
-.customer .initials.t-storexa { background: linear-gradient(135deg, var(--storexa-2), var(--storexa)); }
-.customer .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
-.customer { transition: transform .2s, box-shadow .2s; }
-.customer:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-.customer h3 { font-size: 18px; margin: 0; }
-.customer .where { color: var(--muted); font-size: 14px; }
+.customer {
+  --c: var(--ink-2); --c2: var(--ink); --soft: var(--bg-tint);
+  position: relative; isolation: isolate; overflow: hidden; color: inherit;
+  padding: 22px; border-radius: 22px; background: #fff; border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 16px;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
+}
+.customer.t-bexa { --c: var(--bexa); --c2: var(--bexa-2); --soft: var(--bexa-soft); }
+.customer.t-foodexa { --c: var(--foodexa); --c2: var(--foodexa-2); --soft: var(--foodexa-soft); }
+.customer.t-storexa { --c: var(--storexa); --c2: var(--storexa-2); --soft: var(--storexa-soft); }
+/* soft colour wash in the corner + accent line that draws in on hover */
+.customer::after { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(260px 160px at 100% 0%, var(--soft), transparent 70%); opacity: .75; transition: opacity .3s; }
+.customer::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--c), var(--c2)); transform: scaleX(0); transform-origin: right; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.customer:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 28%, var(--line)); box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--c) 55%, transparent); }
+.customer:hover::before { transform: scaleX(1); }
+.customer:hover::after { opacity: 1; }
+/* big faded icon in the bottom corner */
+.customer .cust-bg { position: absolute; z-index: -1; inset-inline-end: -16px; bottom: -20px; width: 112px; height: 112px; color: var(--c); opacity: .06; transform: rotate(-14deg); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; pointer-events: none; }
+.customer .cust-bg .i { width: 100%; height: 100%; stroke-width: 1.5; }
+.customer:hover .cust-bg { opacity: .11; transform: rotate(-4deg) scale(1.06); }
+.customer .cust-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.customer .logo-box { display: flex; }
+.customer .logo-box img { width: 54px; height: 54px; object-fit: cover; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); }
+.customer .cust-ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; color: var(--c); background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 16%, transparent), 0 8px 18px -10px color-mix(in srgb, var(--c) 60%, transparent); transition: background .3s, color .3s, transform .3s; }
+.customer .cust-ico .i { width: 26px; height: 26px; stroke-width: 1.9; }
+.customer:hover .cust-ico { color: #fff; background: linear-gradient(135deg, var(--c2), var(--c)); transform: scale(1.05); }
+.customer .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.customer h3 { font-size: 17.5px; font-weight: 800; line-height: 1.45; margin: 0 0 4px; }
+.customer .where { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--muted); font-size: 14px; }
+.customer .where .city { display: inline-flex; align-items: center; gap: 4px; }
+.customer .where .city .i { width: 14px; height: 14px; color: var(--c); }
+@media (prefers-reduced-motion: reduce) { .customer, .customer::before, .customer .cust-bg, .customer .cust-ico { transition: none; } }
 .customer blockquote { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.7; border-inline-start: 3px solid var(--lime); padding-inline-start: 12px; }
 .join-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 32px; border-radius: 24px; border: 2px dashed #cbd5e1; background: #fff; margin-top: 24px; }
 .join-card h3 { font-size: 22px; margin-bottom: 4px; }

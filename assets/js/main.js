@@ -54,7 +54,19 @@
     image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
     send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
     bot: '<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="8.5" cy="14" r="1.2" fill="currentColor"/><circle cx="15.5" cy="14" r="1.2" fill="currentColor"/>',
-    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+    // business types (customer cards)
+    shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+    cart: '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+    sofa: '<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M4 18v2M20 18v2"/>',
+    coffee: '<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+    bulb: '<path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>',
+    paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+    droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    roller: '<rect x="2" y="2" width="16" height="6" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="16" width="4" height="6" rx="1"/>',
+    home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'
   };
   var sprite = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">' +
     Object.keys(ICONS).map(function (k) { return '<symbol id="i-' + k + '" viewBox="0 0 24 24">' + ICONS[k] + '</symbol>'; }).join('') + '</svg>';
@@ -474,6 +486,12 @@
   });
 
   /* ---------- Customers ---------- */
+  // Icon for a customer's business type, from D.customerIcons ([pattern, icon] pairs; first match wins).
+  function customerIcon(c) {
+    var t = (c.type || '') + ' ' + (c.name || '');
+    var hit = (D.customerIcons || []).filter(function (r) { return new RegExp(r[0]).test(t); })[0];
+    return hit ? hit[1] : 'store';
+  }
   document.querySelectorAll('[data-customers]').forEach(function (grid) {
     var list = D.customers || [];
     var wrap = grid.closest('[data-customers-wrap]');
@@ -503,16 +521,17 @@
       });
     }
     function draw(list) {
-    grid.innerHTML = list.map(function (c, i) {
-      var words = (c.name || '?').trim().split(/\s+/).filter(function (w) { return !/^(ال)?(مطعم|سوبر|ماركت|محل)$/.test(w); });
-      var initials = (words[0] || c.name || '?').replace(/^ال/, '').charAt(0).toUpperCase();
+    grid.innerHTML = list.map(function (c) {
       var products = [].concat(c.product || []).filter(function (k) { return P[k]; });
       var tint = P[products[0]] ? P[products[0]].color : 'nexa';
-      var inner = '<div class="logo-box">' + (c.logo ? '<img src="' + esc(c.logo) + '" alt="شعار ' + esc(c.name) + '" loading="lazy">' : '<span class="initials t-' + tint + '">' + esc(initials) + '</span>') + '</div>' +
-        '<div><h3>' + esc(c.name) + '</h3><div class="where">' + esc([c.type, c.city].filter(Boolean).join(' · ')) + '</div></div>' +
-        '<div class="chips">' + products.map(function (k) { return '<span class="chip ' + k + '">' + esc(P[k].name) + '</span>'; }).join('') + '</div>' +
+      var ico = customerIcon(c);
+      var inner = '<span class="cust-bg">' + icon(ico) + '</span>' +
+        '<div class="cust-top"><div class="logo-box">' + (c.logo ? '<img src="' + esc(c.logo) + '" alt="شعار ' + esc(c.name) + '" loading="lazy">' : '<span class="cust-ico">' + icon(ico) + '</span>') + '</div>' +
+        '<div class="chips">' + products.map(function (k) { return '<span class="chip ' + k + '">' + esc(P[k].name) + '</span>'; }).join('') + '</div></div>' +
+        '<div><h3>' + esc(c.name) + '</h3><div class="where">' + (c.type ? '<span>' + esc(c.type) + '</span>' : '') + (c.city ? '<span class="city">' + icon('pin') + esc(c.city) + '</span>' : '') + '</div></div>' +
         (c.quote ? '<blockquote>' + esc(c.quote) + '</blockquote>' : '');
-      return c.link ? '<a class="customer reveal" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="customer reveal">' + inner + '</div>';
+      var cls = 'customer t-' + tint + ' reveal';
+      return c.link ? '<a class="' + cls + '" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="' + cls + '">' + inner + '</div>';
     }).join('');
     }
     draw(all);
