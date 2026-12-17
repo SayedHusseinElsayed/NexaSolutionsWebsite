@@ -1,6 +1,6 @@
 // Turns the real phone screenshots from the product folders into small WebP images for the
 // mobile-apps sections (assets/img/apps). Run when the apps change: node tools/app-shots.mjs
-// Sources: E:\Bexa\marketing\reels\source\shots (Bexa Owner, captured by capture-owner.mjs)
+// Sources: E:\Bexa\marketing\screenshots\owner-app (Bexa Owner, light design since 1.3.62, demo shop)
 //          E:\Foodexa\marketing\screenshots       (Foodexa waiter, guest and owner apps)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const OUT = path.join(ROOT, 'assets', 'img', 'apps');
-const BEXA = 'E:/Bexa/marketing/reels/source/shots';
+const BEXA = 'E:/Bexa/marketing/screenshots/owner-app';
 const FOODEXA = 'E:/Foodexa/marketing/screenshots';
 
 const shots = {
@@ -22,6 +22,11 @@ const shots = {
   'bexa-owner-check': `${BEXA}/o-check.jpg`,
   'bexa-owner-count': `${BEXA}/o-count.jpg`,
   'bexa-owner-receive': `${BEXA}/o-receive.jpg`,
+  'bexa-owner-reports': `${BEXA}/o-reports.jpg`,
+  'bexa-owner-menu': `${BEXA}/o-home-menu.jpg`,
+  'bexa-owner-customers': `${BEXA}/o-customers.jpg`,
+  'bexa-owner-purchase': `${BEXA}/o-purchase.jpg`,
+  'bexa-owner-expenses': `${BEXA}/o-expenses.jpg`,
   // Foodexa customer menu (QR)
   'foodexa-guest-menu': `${FOODEXA}/20-guest-menu.png`,
   'foodexa-guest-items': `${FOODEXA}/21-guest-menu-items.png`,
