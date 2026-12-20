@@ -36,8 +36,8 @@ window.NEXA = {
     foodexa: { name: 'Foodexa',  ar: 'فوديكسا', page: 'foodexa.html', logo: 'assets/img/brand/foodexa.svg', color: 'foodexa',
       tagline: 'نظام مطاعم وكافيهات: كاشير + منيو QR + تطبيق الويتر + تطبيق المالك',
       trial: {
-        url: 'https://updates.nexamasr.com/foodexa/Foodexa-Setup-1.8.0.exe',
-        file: 'Foodexa-Setup-1.8.0.exe', version: '1.8.0', size: '110 MB', days: 7,
+        url: 'https://updates.nexamasr.com/foodexa/Foodexa-Setup-1.8.1.exe',
+        file: 'Foodexa-Setup-1.8.1.exe', version: '1.8.1', size: '110 MB', days: 7,
         login: [['الحساب', 'المدير العام (admin)'], ['الرمز (PIN)', '1234']],
         steps: [
           'اضغط «تحميل النسخة التجريبية» والملف هيتحمّل على جهازك على طول.',
