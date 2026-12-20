@@ -239,6 +239,7 @@ window.NEXA = {
     { name: 'مطعم بركة', type: 'مطعم', product: 'foodexa', city: 'العاشر من رمضان' },
     { name: 'أرينا كافيه ومطعم', type: 'كافيه ومطعم', product: 'foodexa' },
     { name: 'أرينا لاونج', type: 'كافيه', product: 'foodexa' },
+    { name: 'Glace', type: 'مطعم', product: 'foodexa', city: 'العريش' },
     { name: 'مكتبة سندي', type: 'مكتبة', product: 'bexa' },
     { name: 'صاحب السعادة', type: 'سوبر ماركت', product: 'bexa' },
     { name: 'سوبر ماركت دريم', type: 'سوبر ماركت', product: 'bexa', city: 'المنيا' },
