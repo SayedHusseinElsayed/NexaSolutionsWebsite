@@ -617,6 +617,36 @@
     if (hashEl) window.addEventListener('load', function () { goTo(hashEl, false); });
   }
 
+  /* ---------- Home hero: rotating word + gentle parallax ---------- */
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rot = document.querySelector('.rot-word');
+  if (rot && !calm) {
+    var words = rot.getAttribute('data-words').split('|'), colors = rot.getAttribute('data-colors').split('|'), wi = -1;
+    var next = function () {
+      rot.classList.add('out');
+      setTimeout(function () {
+        wi = (wi + 1) % words.length;
+        rot.textContent = words[wi];
+        rot.setAttribute('data-c', colors[wi]);
+        rot.classList.remove('out');
+      }, 350);
+    };
+    setTimeout(function () { next(); setInterval(next, 2600); }, 1400);
+  }
+  var visual = document.querySelector('.hero-visual');
+  if (visual && !calm && matchMedia('(hover: hover) and (min-width: 961px)').matches) {
+    var orbit = visual.querySelector('.orbit'), cards = visual.querySelectorAll('.hero-card'), raf = 0;
+    document.querySelector('.hero').addEventListener('mousemove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+        orbit.style.translate = (x * -18) + 'px ' + (y * -18) + 'px';
+        cards.forEach(function (c, i) { c.style.translate = (x * (14 + i * 8)) + 'px ' + (y * (14 + i * 8)) + 'px'; });
+      });
+    });
+  }
+
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
