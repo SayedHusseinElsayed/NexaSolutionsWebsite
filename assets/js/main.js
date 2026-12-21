@@ -179,10 +179,20 @@
       login +
       (compact ? '' : '<ol class="trial-steps">' + t.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
         '<p class="trial-note">لو ظهرت رسالة حماية من Windows، اضغط «More info» ثم «Run anyway». بعد انتهاء التجربة تقدر تفعّل البرنامج وتكمل بنفس بياناتك.</p>') +
-      '<div class="trial-actions"><a class="btn btn-primary" href="' + esc(t.url) + '"' + (/\.exe$/i.test(t.url) ? ' download="' + esc(t.file) + '"' : ' target="_blank" rel="noopener"') + '>' + icon('download') + 'تحميل النسخة التجريبية</a>' +
+      '<div class="trial-actions"><a class="btn btn-primary" data-trial-dl href="' + esc(t.url) + '"' + (/\.exe$/i.test(t.url) ? ' download="' + esc(t.file) + '"' : ' target="_blank" rel="noopener"') + '>' + icon('download') + 'تحميل النسخة التجريبية</a>' +
       (compact ? '<a class="btn btn-ghost" href="' + esc(p.page) + '#download">خطوات التثبيت</a>'
                : '<a class="btn btn-ghost" href="' + wa('مرحباً، محتاج مساعدة في تثبيت النسخة التجريبية من ' + p.name) + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'محتاج مساعدة في التثبيت؟</a>') +
       '</div>';
+    /* Always offer the newest installer: /api/latest reads the updates server's latest.yml.
+       If it fails (offline, local preview) the card keeps the link from data.js. */
+    if (/^https:\/\/updates\.nexamasr\.com\//.test(t.url) && window.fetch) {
+      fetch('/api/latest?product=' + encodeURIComponent(key)).then(function (r) { return r.ok ? r.json() : null; }).then(function (l) {
+        if (!l || !l.version || !l.url || l.version === t.version) return;
+        var a = box.querySelector('[data-trial-dl]'), v = box.querySelector('.trial-meta [dir="ltr"]');
+        if (a) { a.href = l.url; a.setAttribute('download', l.file); }
+        if (v) v.textContent = 'v' + l.version + (l.size ? ' · ' + l.size : '');
+      }).catch(function () {});
+    }
   });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy]'); if (!b) return;
