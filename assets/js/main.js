@@ -564,10 +564,6 @@
     for (var i = 0; i < pts.length; i += 2) d += (i ? 'L' : 'M') + mapXY(pts[i], pts[i + 1]).map(function (n) { return n.toFixed(1); }).join(' ');
     return d;
   }
-  function governorates(n) {
-    var ar = new Intl.NumberFormat('ar-EG').format(n);
-    return n === 1 ? 'محافظة واحدة' : n === 2 ? 'محافظتين' : ar + (n % 100 >= 3 && n % 100 <= 10 ? ' محافظات' : ' محافظة');
-  }
   document.querySelectorAll('[data-cities]').forEach(function (box) {
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cities = [], current = 0, touched = false, visible = false;
@@ -602,15 +598,13 @@
     function draw() {
       if (!cities.length) return;
       cities.sort(function (a, b) { return b.lat - a.lat; });   // north to south
-      var govs = {};
-      cities.forEach(function (c) { govs[c.gov] = 1; });
       var hq = mapXY(HQ[0], HQ[1]), arcs = '', pins = '';
       cities.forEach(function (c, i) {
         var p = mapXY(c.lon, c.lat), dx = p[0] - hq[0], dy = p[1] - hq[1], bend = dx < 0 ? -.22 : .22, d = '--d:' + (i % 12 * .15).toFixed(2) + 's';
         arcs += '<path class="cmap-arc" data-city="' + i + '" style="' + d + '" pathLength="1" d="M' + hq.join(' ') + 'Q' + (hq[0] + dx / 2 - dy * bend) + ' ' + (hq[1] + dy / 2 + dx * bend) + ' ' + p.join(' ') + '"/>';
         pins += '<g class="cmap-pin" data-city="' + i + '" style="' + d + '" transform="translate(' + p.join(' ') + ')"><circle r="18" fill="transparent"/><circle class="ring" r="9"/><circle class="dot" r="6.5"/></g>';
       });
-      box.innerHTML = '<div class="cmap-text"><h3>عملاؤنا في <b>' + governorates(Object.keys(govs).length) + '</b></h3>' +
+      box.innerHTML = '<div class="cmap-text"><h3>عملاؤنا في مدن مختلفة <b>من بحري للصعيد</b></h3>' +
         '<p>دوس على أي مدينة وشوف مكانها على الخريطة.</p>' +
         '<div class="cmap-list" role="group" aria-label="مدن عملائنا">' + cities.map(function (c, i) {
           return '<button type="button" class="cmap-city" data-city="' + i + '" aria-pressed="false">' + icon('pin') + esc(c.name) + '</button>';

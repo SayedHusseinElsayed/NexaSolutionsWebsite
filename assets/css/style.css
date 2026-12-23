@@ -466,7 +466,7 @@ ul.ticks li::before {
 .cmap { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: center; margin-bottom: 40px; padding: 44px 48px; border-radius: 28px; color: #cbd5e1; background: radial-gradient(620px 420px at 22% 40%, rgba(101, 194, 26, .16), transparent 70%), var(--ink); box-shadow: var(--shadow-lg); }
 .cmap:empty { display: none; }
 .cmap h3 { color: #fff; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.35; margin: 0 0 8px; }
-.cmap h3 b { color: var(--lime-2); font-weight: 800; }
+.cmap h3 b { display: block; color: var(--lime-2); font-weight: 800; }
 .cmap-text > p { margin: 0 0 20px; color: #94a3b8; }
 .cmap-list { display: flex; flex-wrap: wrap; gap: 10px; }
 .cmap-city { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 16px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); color: #e2e8f0; font-weight: 700; font-size: 15.5px; transition: background .25s, color .25s, border-color .25s; }
