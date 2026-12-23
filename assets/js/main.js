@@ -509,18 +509,14 @@
     var only = grid.getAttribute('data-customers');   // '' = all, or a product key
     var uses = function (c, k) { return [].concat(c.product).indexOf(k) > -1; };
     if (only) list = list.filter(function (c) { return uses(c, only); });
-    var num = function (n) { return new Intl.NumberFormat('ar-EG').format(n); };
-    var counter = document.querySelector('[data-customers-count]');
-    if (counter) counter.textContent = num(list.length);
     var all = list;
-    // customers.html: product filter bar above the grid, with a count on each button.
+    // customers.html: product filter bar above the grid (products without customers are hidden).
     var bar = grid.hasAttribute('data-filterable') && grid.previousElementSibling && grid.previousElementSibling.classList.contains('filters') ? grid.previousElementSibling : null;
     if (bar) {
       bar.querySelectorAll('.filter').forEach(function (b) {
         var v = b.getAttribute('data-val');
         var n = v === 'all' ? all.length : all.filter(function (c) { return uses(c, v); }).length;
-        if (!n) { b.remove(); return; }
-        b.insertAdjacentHTML('beforeend', ' <small class="filter-count">' + num(n) + '</small>');
+        if (!n) b.remove();
       });
       bar.addEventListener('click', function (e) {
         var b = e.target.closest('.filter'); if (!b) return;
