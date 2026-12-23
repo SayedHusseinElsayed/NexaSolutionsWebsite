@@ -1,6 +1,6 @@
 // Local preview of dist/ (used by .claude/launch.json → «nexa-site»).
-// Usage: node tools/serve.mjs [port]. Also runs functions/api/latest.js at /api/latest
-// so the trial cards behave like on Cloudflare Pages. /api/chat is not served here.
+// Usage: node tools/serve.mjs [port]. Also runs functions/api/latest.js and cities.js
+// so the trial cards and the customers map behave like on Cloudflare Pages. /api/chat is not served here.
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -15,8 +15,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/api/latest') {
-    const { onRequestGet } = await import('../functions/api/latest.js');
+  if (url.pathname === '/api/latest' || url.pathname === '/api/cities') {
+    const { onRequestGet } = await import(`../functions${url.pathname}.js`);
     const r = await onRequestGet({ request: new Request(url) });
     res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(await r.text()); return;
   }

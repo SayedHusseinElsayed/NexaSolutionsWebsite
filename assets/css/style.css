@@ -462,6 +462,36 @@ ul.ticks li::before {
 .customer .where .city .i { width: 14px; height: 14px; color: var(--c); }
 @media (prefers-reduced-motion: reduce) { .customer, .customer::before, .customer .cust-bg, .customer .cust-ico { transition: none; } }
 .customer blockquote { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.7; border-inline-start: 3px solid var(--lime); padding-inline-start: 12px; }
+/* Map of the cities we have customers in (drawn by main.js into [data-cities]) */
+.cmap { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: center; margin-bottom: 40px; padding: 44px 48px; border-radius: 28px; color: #cbd5e1; background: radial-gradient(620px 420px at 22% 40%, rgba(101, 194, 26, .16), transparent 70%), var(--ink); box-shadow: var(--shadow-lg); }
+.cmap:empty { display: none; }
+.cmap h3 { color: #fff; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.35; margin: 0 0 8px; }
+.cmap h3 b { color: var(--lime-2); font-weight: 800; }
+.cmap-text > p { margin: 0 0 20px; color: #94a3b8; }
+.cmap-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.cmap-city { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 16px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); color: #e2e8f0; font-weight: 700; font-size: 15.5px; transition: background .25s, color .25s, border-color .25s; }
+.cmap-city .i { width: 16px; height: 16px; color: var(--lime-2); transition: color .25s; }
+.cmap-city:hover { border-color: var(--lime-2); }
+.cmap-city.on { background: var(--lime-2); border-color: var(--lime-2); color: var(--ink); }
+.cmap-city.on .i { color: var(--ink); }
+.cmap-info { min-height: 58px; margin-top: 20px; padding-inline-start: 14px; border-inline-start: 3px solid var(--lime); font-size: 15px; line-height: 1.9; }
+.cmap-info strong { display: block; color: #fff; font-size: 16.5px; }
+.cmap-map { position: relative; width: 100%; max-width: 540px; margin-inline: auto; }
+.cmap-map svg { width: 100%; height: auto; overflow: visible; }
+.cmap-land { fill: url(#cmap-dots); stroke: rgba(181, 240, 74, .5); stroke-width: 1.5; stroke-linejoin: round; }
+.cmap-nile { fill: none; stroke: #3d8bff; stroke-opacity: .55; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.cmap-arc { fill: none; stroke: var(--lime-2); stroke-width: 2; stroke-opacity: .4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease var(--d, 0s), stroke-opacity .3s; }
+.cmap.in .cmap-arc { stroke-dashoffset: 0; }
+.cmap-pin { cursor: pointer; }
+.cmap-pin .dot { fill: var(--lime-2); stroke: var(--ink); stroke-width: 2; transition: r .25s; }
+.cmap-pin .ring { fill: none; stroke: var(--lime-2); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: cmap-ping 2.6s ease-out var(--d, 0s) infinite; }
+.cmap-arc.on { stroke-opacity: 1; }
+.cmap-pin.on .dot { fill: #fff; r: 9px; }
+@keyframes cmap-ping { from { transform: scale(.5); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+.cmap-label { position: absolute; left: clamp(56px, var(--x), calc(100% - 56px)); top: var(--y); transform: translate(-50%, calc(-100% - 16px)); padding: 3px 14px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); transition: left .45s cubic-bezier(.2, .8, .2, 1), top .45s cubic-bezier(.2, .8, .2, 1); }
+@media (max-width: 860px) { .cmap { grid-template-columns: minmax(0, 1fr); padding: 30px 20px; gap: 52px; border-radius: 24px; } }
+@media (prefers-reduced-motion: reduce) { .cmap-arc { transition: none; stroke-dashoffset: 0; } .cmap-pin .ring { animation: none; opacity: .5; } .cmap-label { transition: none; } }
+
 .join-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 32px; border-radius: 24px; border: 2px dashed #cbd5e1; background: #fff; margin-top: 24px; }
 .join-card h3 { font-size: 22px; margin-bottom: 4px; }
 .join-card p { margin: 0; color: var(--muted); }

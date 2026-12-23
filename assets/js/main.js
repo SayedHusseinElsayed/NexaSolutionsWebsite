@@ -550,6 +550,103 @@
     if (qb) qb.click();
   });
 
+  /* ---------- Customer cities on the map of Egypt ----------
+     Starts with the cities in data.js, then adds the ones the Nexa panel knows (/api/cities). */
+  var EGYPT = [25.15,31.65, 25.9,31.62, 26.5,31.5, 27.25,31.37, 27.9,31.1, 28.45,31.08, 28.95,30.83, 29.55,30.95, 29.9,31.2, 30.1,31.32, 30.4,31.47, 31,31.6, 31.55,31.45, 31.85,31.53, 32.3,31.27, 32.6,31.05, 33.1,31.1, 33.4,31.2, 33.8,31.13, 34.22,31.32, 34.5,30.4, 34.9,29.5, 34.65,28.97, 34.5,28.5, 34.42,28, 34.25,27.73, 33.6,28.25, 33.2,28.75, 33.1,29.05, 32.7,29.6, 32.55,29.97, 32.35,29.6, 32.65,29.05, 33.08,28.35, 33.55,27.8, 33.82,27.25, 33.95,26.73, 34.28,26.1, 34.9,25.07, 35.5,24.2, 35.8,23.9, 35.5,23.7, 35.6,23.1, 36.2,22.6, 36.9,22, 25,22, 25,29.2, 24.7,30.1, 25,30.8, 24.86,31.4];
+  var NILE = [
+    [31.3,22, 31.9,22.6, 32.7,23.2, 32.9,24.09, 32.93,24.5, 32.87,24.98, 32.55,25.3, 32.64,25.7, 32.76,25.95, 32.7,26.16, 32.24,26.05, 31.89,26.34, 31.69,26.56, 31.43,26.9, 31.18,27.18, 30.84,27.73, 30.75,28.11, 30.85,28.65, 31.1,29.07, 31.25,29.6, 31.23,30.05, 31.1,30.2, 30.8,30.6, 30.65,31.13, 30.4,31.47],
+    [31.1,30.2, 31.18,30.46, 31.25,30.95, 31.38,31.04, 31.85,31.52]
+  ];
+  var MAP_W = 560, MAP_H = 510, HQ = [30.85, 28.09];   // HQ: المنيا الجديدة
+  function mapXY(lon, lat) { return [(lon - 24.5) * 44.6, (31.95 - lat) * 50]; }
+  function mapPath(pts) {
+    var d = '';
+    for (var i = 0; i < pts.length; i += 2) d += (i ? 'L' : 'M') + mapXY(pts[i], pts[i + 1]).map(function (n) { return n.toFixed(1); }).join(' ');
+    return d;
+  }
+  function governorates(n) {
+    var ar = new Intl.NumberFormat('ar-EG').format(n);
+    return n === 1 ? 'محافظة واحدة' : n === 2 ? 'محافظتين' : ar + (n % 100 >= 3 && n % 100 <= 10 ? ' محافظات' : ' محافظة');
+  }
+  document.querySelectorAll('[data-cities]').forEach(function (box) {
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cities = [], current = 0, touched = false, visible = false;
+    (D.customers || []).forEach(function (c) {
+      if (!c.city) return;
+      var hit = cities.filter(function (x) { return x.name === c.city; })[0];
+      if (!hit) {
+        var pl = (D.cityPlaces || {})[c.city];
+        if (!pl) return;
+        cities.push(hit = { name: c.city, gov: pl[0], lon: pl[1], lat: pl[2], shops: [] });
+      }
+      hit.shops.push(c.name);
+    });
+
+    function select(i, byUser) {
+      if (byUser) touched = true;
+      current = i;
+      var c = cities[i], xy = mapXY(c.lon, c.lat);
+      box.querySelectorAll('[data-city]').forEach(function (el) {
+        var on = +el.getAttribute('data-city') === i;
+        el.classList.toggle('on', on);
+        if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var label = box.querySelector('.cmap-label');
+      label.textContent = c.name;
+      label.style.setProperty('--x', (xy[0] / MAP_W * 100) + '%');
+      label.style.setProperty('--y', (xy[1] / MAP_H * 100) + '%');
+      box.querySelector('.cmap-info').innerHTML = '<strong>' + esc(c.name) + (c.gov !== c.name ? '، ' + esc(c.gov) : '') + '</strong>' +
+        (c.shops.length ? 'من عملائنا هنا: ' + c.shops.map(function (s) { return '<bdi>' + esc(s) + '</bdi>'; }).join('، ') : 'لينا عملاء شغالين ببرامجنا هنا.');
+    }
+
+    function draw() {
+      if (!cities.length) return;
+      cities.sort(function (a, b) { return b.lat - a.lat; });   // north to south
+      var govs = {};
+      cities.forEach(function (c) { govs[c.gov] = 1; });
+      var hq = mapXY(HQ[0], HQ[1]), arcs = '', pins = '';
+      cities.forEach(function (c, i) {
+        var p = mapXY(c.lon, c.lat), dx = p[0] - hq[0], dy = p[1] - hq[1], bend = dx < 0 ? -.22 : .22, d = '--d:' + (i % 12 * .15).toFixed(2) + 's';
+        arcs += '<path class="cmap-arc" data-city="' + i + '" style="' + d + '" pathLength="1" d="M' + hq.join(' ') + 'Q' + (hq[0] + dx / 2 - dy * bend) + ' ' + (hq[1] + dy / 2 + dx * bend) + ' ' + p.join(' ') + '"/>';
+        pins += '<g class="cmap-pin" data-city="' + i + '" style="' + d + '" transform="translate(' + p.join(' ') + ')"><circle r="18" fill="transparent"/><circle class="ring" r="9"/><circle class="dot" r="6.5"/></g>';
+      });
+      box.innerHTML = '<div class="cmap-text"><h3>عملاؤنا في <b>' + governorates(Object.keys(govs).length) + '</b></h3>' +
+        '<p>دوس على أي مدينة وشوف مكانها على الخريطة.</p>' +
+        '<div class="cmap-list" role="group" aria-label="مدن عملائنا">' + cities.map(function (c, i) {
+          return '<button type="button" class="cmap-city" data-city="' + i + '" aria-pressed="false">' + icon('pin') + esc(c.name) + '</button>';
+        }).join('') + '</div><div class="cmap-info"></div></div>' +
+        '<div class="cmap-map" aria-hidden="true"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '"><defs><pattern id="cmap-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.7" fill="#fff" fill-opacity=".2"/></pattern></defs>' +
+        '<path class="cmap-land" d="' + mapPath(EGYPT) + 'Z"/>' + NILE.map(function (n) { return '<path class="cmap-nile" d="' + mapPath(n) + '"/>'; }).join('') + arcs + pins + '</svg><span class="cmap-label"></span></div>';
+      select(Math.min(current, cities.length - 1));
+    }
+    draw();
+
+    box.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-city]');
+      if (el) select(+el.getAttribute('data-city'), true);
+    });
+    // Tours the cities by itself while on screen, until the visitor points at the map or uses it.
+    ['pointerenter', 'focusin'].forEach(function (ev) { box.addEventListener(ev, function () { touched = true; }); });
+    if (!still && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: .3 }).observe(box);
+      var tour = setInterval(function () {
+        if (touched) { clearInterval(tour); return; }
+        if (visible && !document.hidden && cities.length > 1) select((current + 1) % cities.length);
+      }, 2800);
+    }
+
+    if (window.fetch) fetch('/api/cities').then(function (r) { return r.ok ? r.json() : { cities: [] }; }).then(function (r) {
+      var known = cities.slice(), keep = cities[current] && cities[current].name;
+      var fresh = (r.cities || []).filter(function (c) {
+        return !known.some(function (k) { return k.name === c.name || (c.name === c.gov && k.gov === c.gov); });
+      });
+      if (!fresh.length) return;
+      fresh.forEach(function (c) { cities.push({ name: c.name, gov: c.gov, lon: c.lon, lat: c.lat, shops: [] }); });
+      draw();
+      cities.forEach(function (c, i) { if (c.name === keep) select(i); });
+    }).catch(function () { /* offline or preview: the cities from data.js stay */ });
+  });
+
   /* ---------- Contact form → WhatsApp ---------- */
   var form = document.getElementById('contact-form');
   if (form) {

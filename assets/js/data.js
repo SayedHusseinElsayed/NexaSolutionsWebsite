@@ -265,6 +265,16 @@ window.NEXA = {
     { name: 'Pretty', type: 'محل تجاري', product: 'bexa' }
   ],
 
+  /* Where each customer city sits on the map of Egypt: 'city': ['governorate', longitude, latitude].
+     Add a line here when a customer above gets a new city. Cities of the other customers
+     come by themselves from the Nexa panel (bexa.nexamasr.com/admin) through /api/cities. */
+  cityPlaces: {
+    'العاشر من رمضان': ['الشرقية', 31.74, 30.3],
+    'العريش': ['شمال سيناء', 33.8, 31.13],
+    'المنيا': ['المنيا', 30.75, 28.11],
+    'التجمع': ['القاهرة', 31.47, 30.01]
+  },
+
   /* Icon on each customer card, picked from the business type (first match wins;
      no match = store). Icon names are the keys of ICONS in main.js. */
   customerIcons: [
