@@ -81,6 +81,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   var page = document.body.getAttribute('data-page') || '';
+  var EN = document.documentElement.lang === 'en';   // the English landing pages (tools/solutions-en.mjs)
 
   /* ---------- Header ---------- */
   var navLinks = [
@@ -92,6 +93,13 @@
     ['customers.html', 'عملاؤنا', 'customers'],
     ['updates.html', 'التحديثات', 'updates'],
     ['index.html#about', 'من نحن', 'about']
+  ];
+  var enLinks = [
+    ['pos-system-egypt.html', 'POS system'],
+    ['supermarket-pos-system.html', 'Supermarket'],
+    ['restaurant-pos-system.html', 'Restaurant'],
+    ['cafe-pos-system.html', 'Cafe'],
+    ['online-store-egypt.html', 'Online store']
   ];
   var header = document.getElementById('site-header');
   if (header) {
@@ -117,6 +125,21 @@
       '<a href="index.html#about">' + icon('heart') + 'من نحن</a>' +
       '<a class="btn btn-wa btn-block" href="' + wa('مرحباً Nexa Solutions، أريد الاستفسار عن منتجاتكم') + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'كلمنا على واتساب</a>' +
       '<a class="btn btn-ghost btn-block" href="tel:' + D.phone + '">' + icon('phone') + D.phone + '</a>';
+    if (EN) {
+      var here = location.pathname.split('/').pop().replace('.html', '');
+      header.querySelector('.logo').setAttribute('aria-label', 'Nexa Solutions');
+      header.querySelector('.logo small').textContent = 'Business software in Egypt';
+      header.querySelector('.nav').setAttribute('aria-label', 'Main menu');
+      header.querySelector('.nav').innerHTML = enLinks.map(function (l) {
+        return '<a href="' + l[0] + '"' + (l[0] === here + '.html' ? ' class="active" aria-current="page"' : '') + '>' + l[1] + '</a>';
+      }).join('') + '<a href="index.html" lang="ar">عربي</a>';
+      header.querySelector('.header-cta').innerHTML = '<a class="btn btn-lime btn-sm" href="' + wa('Hello Nexa Solutions') + '" target="_blank" rel="noopener">' + icon('chat') + 'Contact us</a>';
+      header.querySelector('.menu-btn').setAttribute('aria-label', 'Open menu');
+      mobile.innerHTML = enLinks.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('') +
+        '<hr><a href="index.html" lang="ar">' + icon('globe') + 'عربي</a>' +
+        '<a class="btn btn-wa btn-block" href="' + wa('Hello Nexa Solutions') + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'WhatsApp us</a>' +
+        '<a class="btn btn-ghost btn-block" href="tel:' + D.phone + '">' + icon('phone') + D.phone + '</a>';
+    }
     header.after(mobile);
     var btn = header.querySelector('.menu-btn');
     function toggle(open) {
@@ -142,17 +165,33 @@
         '<a href="' + D.facebook + '" target="_blank" rel="noopener" aria-label="فيسبوك">' + icon('facebook') + '</a>' +
         '<a href="tel:' + D.phone + '" aria-label="اتصل بنا">' + icon('phone') + '</a></div></div>' +
         '<div><h4>منتجاتنا</h4><ul>' + Object.keys(P).map(function (k) { return '<li><a href="' + P[k].page + '">' + P[k].name + '</a></li>'; }).join('') + '</ul></div>' +
-        '<div><h4>روابط</h4><ul><li><a href="videos.html">الفيديوهات والشروحات</a></li><li><a href="solutions.html">حلول حسب النشاط</a></li><li><a href="updates.html">آخر التحديثات</a></li><li><a href="customers.html">عملاؤنا</a></li><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li></ul></div>' +
+        '<div><h4>روابط</h4><ul><li><a href="videos.html">الفيديوهات والشروحات</a></li><li><a href="solutions.html">حلول حسب النشاط</a></li><li><a href="updates.html">آخر التحديثات</a></li><li><a href="customers.html">عملاؤنا</a></li><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li><li><a href="pos-system-egypt.html" lang="en" hreflang="en">English</a></li></ul></div>' +
         '<div><h4>تواصل معنا</h4><ul><li><a href="tel:' + D.phone + '" dir="ltr">' + D.phone + '</a></li>' +
         (D.email ? '<li><a href="mailto:' + D.email + '">' + D.email + '</a></li>' : '') +
         '<li>' + D.address + '</li><li><a href="' + wa() + '" target="_blank" rel="noopener">واتساب</a></li></ul></div>' +
       '</div><div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' Nexa Solutions. جميع الحقوق محفوظة.</span><span>صُنع في مصر 🇪🇬</span></div></div>';
   }
 
+  if (footer && EN) {
+    footer.innerHTML =
+      '<div class="container"><div class="footer-grid">' +
+        '<div><a class="logo" href="index.html"><img src="assets/img/brand/nexa.svg" alt="" width="40" height="40"><span>Nexa Solutions<small>Business software in Egypt</small></span></a>' +
+        '<p>An Egyptian company that builds software for shops, restaurants, cafes and online stores.</p></div>' +
+        '<div><h4>Systems</h4><ul>' + enLinks.map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + '</a></li>'; }).join('') + '</ul></div>' +
+        '<div><h4>Contact</h4><ul><li><a href="tel:' + D.phone + '">' + D.phone + '</a></li><li><a href="' + wa('Hello Nexa Solutions') + '" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="' + D.facebook + '" target="_blank" rel="noopener">Facebook</a></li><li>New Minya, Egypt</li></ul></div>' +
+      '</div><div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' Nexa Solutions</span><span>Made in Egypt 🇪🇬</span></div></div>';
+  }
+
   /* floating WhatsApp */
   var waText = { bexa: 'مرحباً، أريد الاستفسار عن برنامج Bexa POS', foodexa: 'مرحباً، أريد الاستفسار عن نظام Foodexa للمطاعم', storexa: 'مرحباً، أريد عمل متجر إلكتروني على Storexa' }[page] || 'مرحباً Nexa Solutions، أريد الاستفسار عن منتجاتكم';
-  document.body.insertAdjacentHTML('beforeend', '<a class="wa-float" href="' + wa(waText) + '" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب">' + icon('whatsapp') + '</a>');
+  if (EN) waText = 'Hello Nexa Solutions';
+  document.body.insertAdjacentHTML('beforeend', '<a class="wa-float" href="' + wa(waText) + '" target="_blank" rel="noopener" aria-label="' + (EN ? 'Chat with us on WhatsApp' : 'تواصل معنا على واتساب') + '">' + icon('whatsapp') + '</a>');
   document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa(a.getAttribute('data-wa') || waText); a.target = '_blank'; a.rel = 'noopener'; });
+  // English pages: point the trial button at the newest installer
+  document.querySelectorAll('[data-latest]').forEach(function (a) {
+    fetch('/api/latest?product=' + a.getAttribute('data-latest')).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.url) a.href = d.url; }).catch(function () {});
+  });
   document.querySelectorAll('[data-demo]').forEach(function (a) {
     var url = (D.storexaDemos || {})[a.getAttribute('data-demo')];
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else { a.remove(); }

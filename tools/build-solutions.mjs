@@ -2,13 +2,17 @@
 //   <slug>.html        one landing page per business type (site root → nexamasr.com/<slug>)
 //   solutions.html     the hub that links to all of them
 //   index.html         the block between <!-- solutions:start --> and <!-- solutions:end -->
-//   sitemap.xml        every public page, with today's date as lastmod
+//   <slug>.html        English pages from tools/solutions-en.mjs
+//   sitemap.xml        every public page; lastmod moves only when that page's content changes
+//                      (hashes kept in tools/lastmod.json — commit it)
 // Run by `npm run build` before build-knowledge and build-site.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 import { SOLUTIONS } from './solutions.mjs';
+import { SOLUTIONS_EN } from './solutions-en.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -25,18 +29,23 @@ const plain = (s) => String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').tri
 const bySlug = Object.fromEntries(SOLUTIONS.map((s) => [s.slug, s]));
 const ld = (obj) => `  <script type="application/ld+json">\n  ${JSON.stringify(obj)}\n  </script>`;
 
-function head({ title, description, url, image, jsonld }) {
+// hreflang pairs: Arabic page <-> English page
+const alternates = (ar, en) => [['ar', ar], ['en', en], ['x-default', ar]]
+  .map(([l, u]) => `  <link rel="alternate" hreflang="${l}" href="${SITE}/${u}">`).join('\n');
+const enOf = (ar) => SOLUTIONS_EN.find((e) => e.ar === ar);
+
+function head({ title, description, url, image, jsonld, lang = 'ar', alt = '' }) {
   return `<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="theme-color" content="#0b1220">
-  <link rel="canonical" href="${url}">
+  <link rel="canonical" href="${url}">${alt ? '\n' + alt : ''}
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale" content="${lang === 'ar' ? 'ar_EG' : 'en_US'}">
   <meta property="og:site_name" content="Nexa Solutions">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -108,7 +117,7 @@ function page(s) {
     },
     breadcrumb([['الرئيسية', SITE + '/'], ['حلول حسب النشاط', SITE + '/solutions'], [s.keyword, url]])
   ];
-  return `${head({ title: s.title, description: s.description, url, image, jsonld })}
+  return `${head({ title: s.title, description: s.description, url, image, jsonld, alt: enOf(s.slug) ? alternates(s.slug, enOf(s.slug).slug) : '' })}
 <body data-page="solutions" class="t-${s.product}">
   <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
   <header id="site-header"></header>
@@ -189,6 +198,78 @@ ${s.related.map((r) => bySlug[r]).filter(Boolean).map((r) => `          <a class
 ${foot}`;
 }
 
+// English page: no assistant and no Arabic trial card; main.js draws an English header and footer.
+function pageEn(s) {
+  const p = P[s.product];
+  const url = `${SITE}/${s.slug}`;
+  const image = `${SITE}/assets/img/share/${s.product}-og.png`;
+  const waMsg = `Hello, I would like to ask about ${p.name} (${s.keyword})`;
+  const jsonld = [
+    {
+      '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name,
+      applicationCategory: 'BusinessApplication', operatingSystem: p.trial ? 'Windows 10, Windows 11' : 'Web',
+      inLanguage: 'ar', description: s.description, url, image,
+      downloadUrl: p.trial ? p.trial.url : undefined, softwareVersion: p.trial ? p.trial.version : undefined,
+      publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: 'Nexa Solutions', url: SITE + '/' }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    },
+    breadcrumb([['Nexa Solutions', SITE + '/'], [s.keyword, url]])
+  ];
+  const cta = p.trial
+    ? `<a class="btn btn-lime" data-latest="${s.product}" href="${esc(p.trial.url)}"><i data-i="download"></i> Free ${p.trial.days}-day trial</a>`
+    : `<a class="btn btn-lime" data-wa="${esc(waMsg)}" href="#"><i data-i="gift"></i> Ask for a free trial</a>`;
+  return `${head({ title: s.title, description: s.description, url, image, jsonld, lang: 'en', alt: alternates(s.ar, s.slug) }).replace('  <script type="application/ld+json">', '  <!-- generated from tools/solutions-en.mjs -->\n  <script type="application/ld+json">')}
+<body data-page="en" class="t-${s.product}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head sol-head">
+      <div class="container">
+        <span class="eyebrow">${esc(p.name)}</span>
+        <h1>${s.h1}</h1>
+        <p>${esc(s.lead)}</p>
+        <div class="hero-actions sol-actions">
+          ${cta}
+          <a class="btn btn-ghost-light" data-wa="${esc(waMsg)}" href="#"><i data-i="whatsapp"></i> WhatsApp us</a>
+          <a class="btn btn-ghost-light" href="${s.ar}.html" hreflang="ar" lang="ar">الصفحة بالعربي</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><h2 class="title">What you get with ${esc(p.name)}</h2></div>
+        <div class="features">
+${s.features.map(([i, t, d]) => `          <div class="feature reveal"><div class="ico"><i data-i="${i}"></i></div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq">
+      <div class="container">
+        <div class="section-head reveal"><h2 class="title">Common questions</h2></div>
+        <div class="faq">
+${s.faq.map(([q, a]) => `          <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><h2 class="title">More systems from Nexa Solutions</h2></div>
+        <div class="sol-links">
+${SOLUTIONS_EN.filter((r) => r !== s).map((r) => `          <a class="sol-link t-${r.product}" href="${r.slug}.html"><img src="${P[r.product].logo}" alt="" width="36" height="36"><span><b>${esc(r.keyword)}</b><small>${esc(r.sub)}</small></span></a>`).join('\n')}
+        </div>
+      </div>
+    </section>
+  </main>
+${foot.replace(/.*assistant\.js.*\n/, '')}`;
+}
+
 function linksGrid(indent) {
   return SOLUTIONS.map((s) => `${indent}<a class="sol-link t-${s.product}" href="${s.slug}.html"><img src="${P[s.product].logo}" alt="" width="36" height="36"><span><b>${esc(s.keyword)}</b><small>${esc(s.sub || s.eyebrow)}</small></span></a>`).join('\n');
 }
@@ -235,6 +316,7 @@ ${foot}`;
 
 // --- write pages ---
 for (const s of SOLUTIONS) write(`${s.slug}.html`, page(s));
+for (const s of SOLUTIONS_EN) write(`${s.slug}.html`, pageEn(s));
 write('solutions.html', hub());
 
 // --- home page links block ---
@@ -246,21 +328,6 @@ if (home.includes(start) && home.includes(end)) {
 } else {
   console.warn('index.html: solutions markers not found — home links block not updated');
 }
-
-// --- sitemap ---
-const today = new Date().toISOString().slice(0, 10);
-const urls = [
-  ['', '1.0'], ['bexa', '0.9'], ['foodexa', '0.9'], ['storexa', '0.9'], ['customers', '0.8'], ['solutions', '0.8'],
-  ...SOLUTIONS.map((s) => [s.slug, '0.8']),
-  ['updates', '0.6'], ['videos', '0.6']
-];
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, pr]) => `  <url><loc>${SITE}/${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n')}
-</urlset>
-`);
-
-console.log(`solutions: ${SOLUTIONS.length} pages + hub, sitemap: ${urls.length} URLs`);
 
 // --- structured data on the hand-written pages ---
 // Between <!-- jsonld:start --> and <!-- jsonld:end --> in <head> (added once, refreshed every build).
@@ -307,3 +374,32 @@ for (const [file, build] of Object.entries(PAGE_LD)) {
   ldPages++;
 }
 console.log(`structured data: ${ldPages} hand-written pages`);
+
+// --- sitemap (runs last, once every page is final) ---
+// Google ignores lastmod when every page claims to change on every build, so the date moves
+// only when the page itself changed. The structured data is left out of the hash.
+const LASTMOD = 'tools/lastmod.json';
+const today = new Date().toISOString().slice(0, 10);
+const prev = fs.existsSync(path.join(ROOT, LASTMOD)) ? JSON.parse(read(LASTMOD)) : {};
+const lastmod = {};
+const urls = [
+  ['', '1.0'], ['bexa', '0.9'], ['foodexa', '0.9'], ['storexa', '0.9'], ['customers', '0.8'], ['solutions', '0.8'],
+  ...SOLUTIONS.map((s) => [s.slug, '0.8']),
+  ...SOLUTIONS_EN.map((s) => [s.slug, '0.8']),
+  ['updates', '0.6'], ['videos', '0.6']
+];
+for (const [u] of urls) {
+  let body = read(`${u || 'index'}.html`).replace(/\r\n/g, '\n').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  if (u === 'updates') body += JSON.stringify(D.updates);
+  if (u === 'videos') body += JSON.stringify(D.videos);
+  const hash = crypto.createHash('sha1').update(body).digest('hex').slice(0, 12);
+  lastmod[u] = prev[u] && prev[u].hash === hash ? prev[u] : { hash, date: today };
+}
+write(LASTMOD, JSON.stringify(lastmod, null, 1) + '\n');
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, pr]) => `  <url><loc>${SITE}/${u}</loc><lastmod>${lastmod[u].date}</lastmod><priority>${pr}</priority></url>`).join('\n')}
+</urlset>
+`);
+
+console.log(`solutions: ${SOLUTIONS.length} Arabic + ${SOLUTIONS_EN.length} English pages + hub, sitemap: ${urls.length} URLs`);

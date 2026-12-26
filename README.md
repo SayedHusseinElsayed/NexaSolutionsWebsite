@@ -12,6 +12,7 @@
 | `storexa.html` | Storexa (منصة المتاجر الإلكترونية) — المميزات، الربط مع Bexa، متاجر تجريبية، الأسعار |
 | `customers.html` | عملاؤنا — كل العملاء من `customers` في `data.js` مع تصفية حسب المنتج (`?product=bexa` أو `foodexa` أو `storexa`) |
 | `videos.html` | مكتبة الفيديوهات مع تصفية حسب المنتج والنوع |
+| `pos-system-egypt` و`supermarket-pos-system` و`restaurant-pos-system` و`cafe-pos-system` و`online-store-egypt` | صفحات إنجليزي للي بيبحث بالإنجليزي، بتتولّد من `tools/solutions-en.mjs` (و`tools/lastmod.json` بيحفظ تاريخ تعديل كل صفحة لـ `sitemap.xml`) |
 | `404.html` | صفحة غير موجودة |
 
 كل صفحة منتج فيها: «كل المميزات» (كتالوج كامل بالبحث)، «التجربة المجانية»، و«شارك» (صورة جاهزة للمشاركة + روابط واتساب وفيسبوك).
