@@ -36,8 +36,8 @@ window.NEXA = {
     foodexa: { name: 'Foodexa',  ar: 'فوديكسا', page: 'foodexa.html', logo: 'assets/img/brand/foodexa.svg', color: 'foodexa',
       tagline: 'نظام مطاعم وكافيهات: كاشير + منيو QR + تطبيق الويتر + تطبيق المالك',
       trial: {
-        url: 'https://updates.nexamasr.com/foodexa/Foodexa-Setup-1.9.1.exe',
-        file: 'Foodexa-Setup-1.9.1.exe', version: '1.9.1', size: '110 MB', days: 7,
+        url: 'https://updates.nexamasr.com/foodexa/Foodexa-Setup-1.9.2.exe',
+        file: 'Foodexa-Setup-1.9.2.exe', version: '1.9.2', size: '110 MB', days: 7,
         login: [['الحساب', 'المدير العام (admin)'], ['الرمز (PIN)', '1234']],
         steps: [
           'اضغط «تحميل النسخة التجريبية» والملف هيتحمّل على جهازك على طول.',
@@ -107,6 +107,7 @@ window.NEXA = {
        title, body, tag: 'new'|'improved' (optional, default 'new') }
      --------------------------------------------------------------------- */
   updates: [
+    { date: '2026-12-28', product: 'foodexa', title: 'Foodexa 1.9.2: أصناف ما تتبعتش للمطبخ', body: 'زجاجة المياه والكانز مش لازم يطلعوا في تذكرة المطبخ: امنع صنف واحد أو تصنيف كامل من طباعة المطبخ وشاشته، ويفضل في فاتورة العميل عادي.', tag: 'new' },
     { date: '2026-12-27', product: 'foodexa', title: 'Foodexa 1.9.1: المبيعات والتقارير بتفتح أسرع', body: 'شاشة المبيعات بتفتح على طول مهما كان عدد الأوردرات عندك، وشاشة التوصيل وتقارير الأرباح وتكلفة الأكل بقت أسرع بكتير.', tag: 'improved' },
     { date: '2026-12-27', product: 'foodexa', title: 'Foodexa 1.9.0: بيانات مطعمك محفوظة على الإنترنت', body: 'النسخ السحابي بيرفع نسخة مشفّرة من بياناتك لوحده مع قفل الوردية وقفل اليوم. ولو رجّعت نسخة قديمة، البرنامج بياخد نسخة أمان الأول، ولو حصلت مشكلة بياناتك بتفضل زي ما هي.' },
     { date: '2026-12-27', product: 'foodexa', title: 'الباركود في المطعم والكافيه', body: 'امسح الصنف في شاشة البيع وفي الجرد، ولكل حجم باركود لوحده، واطبع ملصقات الأصناف. ولو شغّلت باركود الفاتورة، تمسحه يفتحلك الأوردر على طول.' },
