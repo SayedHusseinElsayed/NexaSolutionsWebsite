@@ -4,16 +4,20 @@
   "date": "2026-12-26"
  },
  "bexa": {
-  "hash": "112ee273c3f9",
+  "hash": "9dac9331b588",
   "date": "2026-12-28"
  },
  "bexa-gallery": {
-  "hash": "cc8698102538",
+  "hash": "db6f94e261ee",
   "date": "2026-12-28"
  },
  "foodexa": {
-  "hash": "cbfa636d3ce0",
-  "date": "2026-12-26"
+  "hash": "2f5635b694f4",
+  "date": "2026-12-28"
+ },
+ "foodexa-gallery": {
+  "hash": "5017fa8703c4",
+  "date": "2026-12-28"
  },
  "storexa": {
   "hash": "5ae1cc488aa8",

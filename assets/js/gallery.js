@@ -1,12 +1,12 @@
 /* =========================================================================
-   Bexa gallery (/bexa-gallery): filters, full-screen viewer and sharing.
+   Product galleries (/bexa-gallery, /foodexa-gallery): filters, full-screen viewer and sharing.
    Without JavaScript the cards are plain links to each picture's own page.
    ========================================================================= */
 (function () {
   'use strict';
   var grid = document.getElementById('gx-grid');
   if (!grid) return;
-  var IMG = 'assets/img/gallery/', HOME = 'bexa-gallery';
+  var KEY = document.body.getAttribute('data-page'), IMG = document.body.getAttribute('data-gallery'), HOME = KEY + '-gallery';
   var SITE = (window.NEXA && window.NEXA.siteUrl) || location.origin;
   var cards = [].slice.call(grid.querySelectorAll('.gx-card'));
   function icon(n) { return '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
@@ -53,7 +53,7 @@
     g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0);
     cv.toBlob(function (b) {
       if (!b || c !== cur) return;
-      var f = new File([b], 'Bexa-' + slugOf(c) + '.jpg', { type: 'image/jpeg' });
+      var f = new File([b], KEY.charAt(0).toUpperCase() + KEY.slice(1) + '-' + slugOf(c) + '.jpg', { type: 'image/jpeg' });
       if (navigator.canShare({ files: [f] })) { file = f; fileBtn.hidden = false; }
     }, 'image/jpeg', .9);
   }

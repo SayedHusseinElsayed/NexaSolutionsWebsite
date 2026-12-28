@@ -10,6 +10,7 @@
 | `bexa.html` | Bexa POS (كان Nexa POS) — المميزات، الذكاء التحليلي، تطبيق المالك، الصور، الفيديوهات، الأسعار |
 | `bexa-gallery.html` | معرض صور Bexa — بيتولّد من `tools/gallery.mjs`. كل صورة ليها رابط (`/bexa-gallery-<slug>`) بيظهر على واتساب بصورتها. لإضافة صورة: حط `<slug>.webp` (عرض 1920) و`<slug>-sm.webp` (عرض 760) و`<slug>-share.jpg` (1200×630) في `assets/img/gallery/`، وضيف سطر في `tools/gallery.mjs`، وشغّل `npm run build`. الصور لازم تكون ببيانات محل تجريبي |
 | `foodexa.html` | Foodexa (كان Nexa Rest) — المميزات، التطبيقات الثلاثة، الصور، الفيديوهات |
+| `foodexa-gallery.html` | معرض صور Foodexa — نفس نظام معرض Bexa بالظبط، وصوره في `assets/img/gallery-foodexa/` |
 | `storexa.html` | Storexa (منصة المتاجر الإلكترونية) — المميزات، الربط مع Bexa، متاجر تجريبية، الأسعار |
 | `customers.html` | عملاؤنا — كل العملاء من `customers` في `data.js` مع تصفية حسب المنتج (`?product=bexa` أو `foodexa` أو `storexa`) |
 | `videos.html` | مكتبة الفيديوهات مع تصفية حسب المنتج والنوع |

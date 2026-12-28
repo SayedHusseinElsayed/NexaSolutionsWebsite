@@ -383,7 +383,7 @@ const today = new Date().toISOString().slice(0, 10);
 const prev = fs.existsSync(path.join(ROOT, LASTMOD)) ? JSON.parse(read(LASTMOD)) : {};
 const lastmod = {};
 const urls = [
-  ['', '1.0'], ['bexa', '0.9'], ['bexa-gallery', '0.8'], ['foodexa', '0.9'], ['storexa', '0.9'], ['customers', '0.8'], ['solutions', '0.8'],
+  ['', '1.0'], ['bexa', '0.9'], ['bexa-gallery', '0.8'], ['foodexa', '0.9'], ['foodexa-gallery', '0.8'], ['storexa', '0.9'], ['customers', '0.8'], ['solutions', '0.8'],
   ...SOLUTIONS.map((s) => [s.slug, '0.8']),
   ...SOLUTIONS_EN.map((s) => [s.slug, '0.8']),
   ['updates', '0.6'], ['videos', '0.6']
