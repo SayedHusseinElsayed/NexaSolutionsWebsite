@@ -36,8 +36,8 @@ window.NEXA = {
     foodexa: { name: 'Foodexa',  ar: 'فوديكسا', page: 'foodexa.html', logo: 'assets/img/brand/foodexa.svg', color: 'foodexa',
       tagline: 'نظام مطاعم وكافيهات: كاشير + منيو QR + تطبيق الويتر + تطبيق المالك',
       trial: {
-        url: 'https://updates.nexamasr.com/foodexa/Foodexa-Setup-1.9.2.exe',
-        file: 'Foodexa-Setup-1.9.2.exe', version: '1.9.2', size: '110 MB', days: 7,
+        url: 'https://updates.nexamasr.com/foodexa/Foodexa-Setup-1.9.3.exe',
+        file: 'Foodexa-Setup-1.9.3.exe', version: '1.9.3', size: '110 MB', days: 7,
         login: [['الحساب', 'المدير العام (admin)'], ['الرمز (PIN)', '1234']],
         steps: [
           'اضغط «تحميل النسخة التجريبية» والملف هيتحمّل على جهازك على طول.',
@@ -107,6 +107,7 @@ window.NEXA = {
        title, body, tag: 'new'|'improved' (optional, default 'new') }
      --------------------------------------------------------------------- */
   updates: [
+    { date: '2026-12-28', product: 'foodexa', title: 'Foodexa 1.9.3: إصلاح طلبات منيو الـ QR', body: 'طلب الزبون من منيو الـ QR على شبكة المطعم، ونداء الويتر وطلب الحساب، بيوصلوا للكاشير على طول. والطاولة بتفضى عادي بعد المرتجع الجزئي، وحالات الطلب في المبيعات كلها بالعربي.', tag: 'improved' },
     { date: '2026-12-28', product: 'bexa', title: 'Bexa 1.3.78: شاشة المبيعات أسرع وتقرير الضريبة أدق', body: 'لو عندك فواتير كتير، شاشة المبيعات بتفتح أسرع، وإضافة الأصناف واستيرادها كمان. وتقرير الضريبة بقى يخصم ضريبة المرتجعات، ومرتجع الصنف المجمّع بيرجّع للمخزن نفس المكونات اللي خرجت وقت البيع.', tag: 'improved' },
     { date: '2026-12-28', product: 'foodexa', title: 'Foodexa 1.9.2: أصناف ما تتبعتش للمطبخ', body: 'زجاجة المياه والكانز مش لازم يطلعوا في تذكرة المطبخ: امنع صنف واحد أو تصنيف كامل من طباعة المطبخ وشاشته، ويفضل في فاتورة العميل عادي.', tag: 'new' },
     { date: '2026-12-27', product: 'foodexa', title: 'Foodexa 1.9.1: المبيعات والتقارير بتفتح أسرع', body: 'شاشة المبيعات بتفتح على طول مهما كان عدد الأوردرات عندك، وشاشة التوصيل وتقارير الأرباح وتكلفة الأكل بقت أسرع بكتير.', tag: 'improved' },
