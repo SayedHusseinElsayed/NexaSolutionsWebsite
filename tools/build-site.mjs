@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { writeSharePages } from './build-gallery.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const OUT = path.join(ROOT, 'dist');
@@ -23,6 +24,7 @@ for (const item of PUBLIC) {
   files += fs.statSync(from).isDirectory() ? fs.readdirSync(from, { recursive: true }).length : 1;
 }
 console.log(`dist/: ${files} entries`);
+console.log(`gallery: ${writeSharePages(OUT)} share pages`);
 
 // Cache-busting: browsers keep style.css and the scripts for hours, so a page could load a new
 // script with an old stylesheet. Every CSS/JS link in the published pages gets ?v=<content hash>,

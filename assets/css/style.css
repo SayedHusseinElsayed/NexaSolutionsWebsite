@@ -975,3 +975,53 @@ a.info-row:hover { background: rgba(255,255,255,.1); }
   .course-list { max-height: 460px; }
   .course-now h3 { font-size: 18px; }
 }
+
+/* ---------- Bexa gallery (/bexa-gallery) ---------- */
+.gx-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+.gx-section { padding-top: 48px; }
+.gx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 24px; }
+.gx-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+.gx-card[hidden] { display: none; }
+.gx-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.gx-open { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(135deg, var(--brand-2), var(--brand)); }
+.gx-open img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.gx-card.is-phone .gx-open { padding: 22px 0 0; }
+.gx-card.is-phone .gx-open img { width: 52%; height: auto; margin-inline: auto; border-radius: 18px 18px 0 0; box-shadow: var(--shadow-lg); }
+.gx-info { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px 18px; flex: 1; }
+.gx-info h3 { font-size: 17.5px; margin: 0 0 2px; }
+.gx-info p { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+.gx-wa { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; transition: transform .15s; }
+.gx-wa:hover { transform: scale(1.08); }
+.gx-wa .i { width: 24px; height: 24px; }
+.gx-cta { margin-top: 56px; }
+
+.gx-lock, .gx-lock body { overflow: hidden; }
+.gx-view { position: fixed; inset: 0; z-index: 320; display: none; flex-direction: column; background: #070c18; color: #fff; }
+.gx-view.open { display: flex; }
+.gx-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; }
+.gx-count { color: #94a3b8; font-weight: 700; font-size: 15px; }
+.gx-btn { width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; display: grid; place-items: center; }
+.gx-btn:hover { background: rgba(255,255,255,.28); }
+.gx-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 76px; overflow: auto; }
+.gx-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 12px; cursor: zoom-in; }
+.gx-view.zoom .gx-stage { display: block; padding: 0; }
+.gx-view.zoom .gx-stage img { max-width: none; max-height: none; width: max(100%, 1100px); border-radius: 0; cursor: zoom-out; }
+.gx-view.zoom.is-phone .gx-stage img { width: min(100%, 620px); margin-inline: auto; }
+.gx-view.zoom .gx-nav { display: none; }
+.gx-nav { position: absolute; top: 45%; }
+.gx-prev { inset-inline-start: 16px; }
+.gx-next { inset-inline-end: 16px; }
+.gx-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 14px 20px max(16px, env(safe-area-inset-bottom)); }
+.gx-text h2 { font-size: 19px; margin: 0; color: #fff; }
+.gx-text p { margin: 0; font-size: 15px; color: #b6c2d4; }
+.gx-share { display: flex; flex-wrap: wrap; gap: 10px; }
+.gx-share [hidden] { display: none; }
+@media (max-width: 720px) {
+  .gx-stage { padding: 0 8px; }
+  .gx-nav { top: auto; bottom: calc(100% - 56px); }
+  .gx-nav.gx-prev { inset-inline-start: calc(50% - 52px); }
+  .gx-nav.gx-next { inset-inline-end: calc(50% - 52px); }
+  .gx-share { width: 100%; }
+  .gx-share .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .gx-card, .gx-wa { transition: none; } }
