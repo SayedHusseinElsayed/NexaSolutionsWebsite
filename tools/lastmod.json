@@ -80,12 +80,12 @@
   "date": "2026-12-26"
  },
  "pos-system-egypt": {
-  "hash": "fcbc11d1a844",
-  "date": "2026-12-26"
+  "hash": "89ca55a663fe",
+  "date": "2026-12-28"
  },
  "supermarket-pos-system": {
-  "hash": "e5ae6147338e",
-  "date": "2026-12-26"
+  "hash": "d46bc2c6a61c",
+  "date": "2026-12-28"
  },
  "restaurant-pos-system": {
   "hash": "86d4da2f8e7a",
@@ -100,8 +100,8 @@
   "date": "2026-12-26"
  },
  "updates": {
-  "hash": "5fd76bd61071",
-  "date": "2026-12-27"
+  "hash": "ffb039f4468f",
+  "date": "2026-12-28"
  },
  "videos": {
   "hash": "4317c44229b5",
