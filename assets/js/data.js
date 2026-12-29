@@ -24,8 +24,10 @@ window.NEXA = {
       // Free trial download: the published installer on the updates server (the same file
       // the app's auto-update uses). Update url + file + version + size after every `npm run release`.
       trial: {
-        url: 'https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.78.exe',
-        file: 'Bexa-Setup-1.3.78.exe', version: '1.3.78', size: '195 MB', days: 7,
+        url: 'https://updates.nexamasr.com/bexa/Bexa-Setup-1.3.81.exe',
+        file: 'Bexa-Setup-1.3.81.exe', version: '1.3.81', size: '195 MB', days: 7,
+        // Separate installer for Windows 7 / 8 (Bexa: npm run release:win7) — /api/latest?product=bexa-win7
+        win7: { url: 'https://updates.nexamasr.com/bexa-win7/Bexa-Win7-Setup-1.3.81.exe', file: 'Bexa-Win7-Setup-1.3.81.exe', version: '1.3.81', size: '181 MB' },
         login: [['اسم المستخدم', 'admin'], ['كلمة المرور', 'admin123']],
         steps: [
           'اضغط «تحميل النسخة التجريبية» والملف هيتحمّل على جهازك على طول.',
@@ -107,6 +109,7 @@ window.NEXA = {
        title, body, tag: 'new'|'improved' (optional, default 'new') }
      --------------------------------------------------------------------- */
   updates: [
+    { date: '2026-12-29', product: 'bexa', title: 'Bexa بقى بيشتغل على ويندوز 7 و8', body: 'لو جهاز المحل قديم وعليه ويندوز 7 أو 8، بقى ليه نسخة مخصوصة بنفس المميزات. حمّلها من صفحة البرنامج، من تحت زرار التحميل.', tag: 'new' },
     { date: '2026-12-28', product: 'foodexa', title: 'Foodexa 1.9.3: إصلاح طلبات منيو الـ QR', body: 'طلب الزبون من منيو الـ QR على شبكة المطعم، ونداء الويتر وطلب الحساب، بيوصلوا للكاشير على طول. والطاولة بتفضى عادي بعد المرتجع الجزئي، وحالات الطلب في المبيعات كلها بالعربي.', tag: 'improved' },
     { date: '2026-12-28', product: 'bexa', title: 'Bexa 1.3.78: شاشة المبيعات أسرع وتقرير الضريبة أدق', body: 'لو عندك فواتير كتير، شاشة المبيعات بتفتح أسرع، وإضافة الأصناف واستيرادها كمان. وتقرير الضريبة بقى يخصم ضريبة المرتجعات، ومرتجع الصنف المجمّع بيرجّع للمخزن نفس المكونات اللي خرجت وقت البيع.', tag: 'improved' },
     { date: '2026-12-28', product: 'foodexa', title: 'Foodexa 1.9.2: أصناف ما تتبعتش للمطبخ', body: 'زجاجة المياه والكانز مش لازم يطلعوا في تذكرة المطبخ: امنع صنف واحد أو تصنيف كامل من طباعة المطبخ وشاشته، ويفضل في فاتورة العميل عادي.', tag: 'new' },

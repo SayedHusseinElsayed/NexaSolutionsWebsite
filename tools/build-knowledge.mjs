@@ -57,7 +57,8 @@ for (const [k, p] of Object.entries(D.products)) {
     const t = p.trial;
     out.push(`## تحميل النسخة التجريبية من ${p.name}
 - رابط التحميل المباشر (من غير حساب جوجل): ${t.url}
-- الملف: ${t.file} — الإصدار ${t.version} — Windows 10/11 64-bit
+- الملف: ${t.file} — الإصدار ${t.version} — Windows 10/11 64-bit${t.win7 ? `
+- نسخة ويندوز 7 و8: ${t.win7.url}` : ''}
 - مدة التجربة: ${t.days} أيام مجاناً بكل المميزات
 - بيانات الدخول التجريبية: ${t.login.map(r => `${r[0]}: ${r[1]}`).join('، ')}
 ${t.requires ? '- متطلب مهم: ' + t.requires + '\n' : ''}- خطوات التثبيت:

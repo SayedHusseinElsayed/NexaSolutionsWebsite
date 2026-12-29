@@ -221,7 +221,16 @@
       '<div class="trial-actions"><a class="btn btn-primary" data-trial-dl href="' + esc(t.url) + '"' + (/\.exe$/i.test(t.url) ? ' download="' + esc(t.file) + '"' : ' target="_blank" rel="noopener"') + '>' + icon('download') + 'تحميل النسخة التجريبية</a>' +
       (compact ? '<a class="btn btn-ghost" href="' + esc(p.page) + '#download">خطوات التثبيت</a>'
                : '<a class="btn btn-ghost" href="' + wa('مرحباً، محتاج مساعدة في تثبيت النسخة التجريبية من ' + p.name) + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'محتاج مساعدة في التثبيت؟</a>') +
-      '</div>';
+      '</div>' +
+      (t.win7 ? '<p class="trial-win7">' + icon('windows') + '<span>جهازك عليه ويندوز 7 أو 8؟ <a data-trial-win7 href="' + esc(t.win7.url) + '" download="' + esc(t.win7.file) + '">حمّل نسخة ويندوز 7 و8</a> <small dir="ltr">v' + esc(t.win7.version) + ' · ' + esc(t.win7.size) + '</small></span></p>' : '');
+    if (t.win7 && window.fetch) {
+      fetch('/api/latest?product=' + encodeURIComponent(key + '-win7')).then(function (r) { return r.ok ? r.json() : null; }).then(function (l) {
+        if (!l || !l.version || !l.url || l.version === t.win7.version) return;
+        var a = box.querySelector('[data-trial-win7]'), v = box.querySelector('.trial-win7 small');
+        if (a) { a.href = l.url; a.setAttribute('download', l.file); }
+        if (v) v.textContent = 'v' + l.version + (l.size ? ' · ' + l.size : '');
+      }).catch(function () {});
+    }
     /* Always offer the newest installer: /api/latest reads the updates server's latest.yml.
        If it fails (offline, local preview) the card keeps the link from data.js. */
     if (/^https:\/\/updates\.nexamasr\.com\//.test(t.url) && window.fetch) {

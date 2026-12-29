@@ -669,6 +669,10 @@ a.info-row:hover { background: rgba(255,255,255,.1); }
 .trial-steps li::marker { color: var(--c); font-weight: 800; }
 .trial-note { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
 .trial-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.trial-win7 { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 15px; color: var(--ink-2); }
+.trial-win7 .i { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--c); }
+.trial-win7 a { font-weight: 800; color: var(--c); text-decoration: underline; }
+.trial-win7 small { color: var(--muted); white-space: nowrap; display: inline-block; }
 @media (max-width: 520px) { .trial-card { padding: 22px 18px; } .trial-actions .btn { width: 100%; } .cred span { min-width: 80px; } }
 
 /* ---------- Stats / about ---------- */
