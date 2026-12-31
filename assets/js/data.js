@@ -8,6 +8,9 @@ window.NEXA = {
   whatsapp: '201041213020',            // international format, no "+"
   email: '',                            // e.g. 'info@nexamasr.com' — leave empty to hide
   facebook: 'https://facebook.com/NexaSolutitions',
+  reviewsUrl: 'https://review.nexamasr.com',   // verified Bexa customer reviews
+  googleReviews: '',                    // Google Business Profile reviews link — leave empty to hide
+  ga4: '',                              // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX' — leave empty to turn off
   address: 'المنيا الجديدة، مصر',
   hours: 'متاحون يومياً — الرد على واتساب طوال اليوم',
 

@@ -83,6 +83,23 @@
   var page = document.body.getAttribute('data-page') || '';
   var EN = document.documentElement.lang === 'en';   // the English landing pages (tools/solutions-en.mjs)
 
+  /* ---------- Google Analytics 4 (only on the live site, only when D.ga4 is set) ---------- */
+  if (D.ga4 && location.hostname === 'nexamasr.com') {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', D.ga4);
+    var ga = document.createElement('script');
+    ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(D.ga4);
+    document.head.appendChild(ga);
+    // The clicks that matter: WhatsApp, phone and trial downloads.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      var ev = /^https:\/\/wa\.me\//.test(a.href) ? 'whatsapp_click' : /^tel:/.test(a.href) ? 'phone_click' : /\.exe($|\?)/.test(a.href) ? 'trial_download' : '';
+      if (ev) window.gtag('event', ev, { page_path: location.pathname, transport_type: 'beacon' });
+    });
+  }
+
   /* ---------- Header ---------- */
   var navLinks = [
     ['index.html', 'الرئيسية', 'home'],
@@ -165,7 +182,7 @@
         '<a href="' + D.facebook + '" target="_blank" rel="noopener" aria-label="فيسبوك">' + icon('facebook') + '</a>' +
         '<a href="tel:' + D.phone + '" aria-label="اتصل بنا">' + icon('phone') + '</a></div></div>' +
         '<div><h4>منتجاتنا</h4><ul>' + Object.keys(P).map(function (k) { return '<li><a href="' + P[k].page + '">' + P[k].name + '</a></li>'; }).join('') + '</ul></div>' +
-        '<div><h4>روابط</h4><ul><li><a href="bexa-gallery.html">صور برنامج Bexa</a></li><li><a href="foodexa-gallery.html">صور برنامج Foodexa</a></li><li><a href="videos.html">الفيديوهات والشروحات</a></li><li><a href="solutions.html">حلول حسب النشاط</a></li><li><a href="updates.html">آخر التحديثات</a></li><li><a href="customers.html">عملاؤنا</a></li><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li><li><a href="pos-system-egypt.html" lang="en" hreflang="en">English</a></li></ul></div>' +
+        '<div><h4>روابط</h4><ul><li><a href="bexa-gallery.html">صور برنامج Bexa</a></li><li><a href="foodexa-gallery.html">صور برنامج Foodexa</a></li><li><a href="videos.html">الفيديوهات والشروحات</a></li><li><a href="solutions.html">حلول حسب النشاط</a></li><li><a href="updates.html">آخر التحديثات</a></li>' + (D.reviewsUrl ? '<li><a href="' + D.reviewsUrl + '/">تقييمات العملاء</a></li>' : '') + (D.googleReviews ? '<li><a href="' + esc(D.googleReviews) + '" target="_blank" rel="noopener">تقييماتنا على جوجل</a></li>' : '') + '<li><a href="customers.html">عملاؤنا</a></li><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li><li><a href="pos-system-egypt.html" lang="en" hreflang="en">English</a></li></ul></div>' +
         '<div><h4>تواصل معنا</h4><ul><li><a href="tel:' + D.phone + '" dir="ltr">' + D.phone + '</a></li>' +
         (D.email ? '<li><a href="mailto:' + D.email + '">' + D.email + '</a></li>' : '') +
         '<li>' + D.address + '</li><li><a href="' + wa() + '" target="_blank" rel="noopener">واتساب</a></li></ul></div>' +

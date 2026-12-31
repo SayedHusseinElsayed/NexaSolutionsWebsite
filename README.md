@@ -18,6 +18,7 @@
 | `best-cashier-program-egypt.html` | دليل اختيار برنامج كاشير، بيتولّد من `tools/guides.mjs` |
 | `llms.txt` | ملخص الموقع للمساعدات الذكية، بيتولّد مع الـ build. و`tools/prerender.mjs` بيكتب المميزات والعملاء والتحديثات جوه الـ HTML للزواحف اللي مش بتشغّل JavaScript |
 | `npm run indexnow` | بعد ما النشر يخلص: بيبلّغ Bing بالصفحات اللي اتغيرت (`-- all` لكل الصفحات) |
+| `tools/build-reviews.mjs` | آراء عملاء Bexa من review.nexamasr.com جوه `bexa.html` و`customers.html`، بتتجدد مع كل build. وفي `data.js`: `googleReviews` لرابط تقييمات جوجل، و`ga4` لرقم Google Analytics |
 | `404.html` | صفحة غير موجودة |
 
 كل صفحة منتج فيها: «كل المميزات» (كتالوج كامل بالبحث)، «التجربة المجانية»، و«شارك» (صورة جاهزة للمشاركة + روابط واتساب وفيسبوك).

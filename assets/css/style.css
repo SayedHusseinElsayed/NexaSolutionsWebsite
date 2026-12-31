@@ -1043,3 +1043,13 @@ a.info-row:hover { background: rgba(255,255,255,.1); }
 .guide table { width: 100%; min-width: 520px; border-collapse: collapse; background: #fff; font-size: 16px; }
 .guide th, .guide td { padding: 12px 16px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: top; }
 .guide tbody tr:last-child > * { border-bottom: 0; }
+
+/* ---------- Customer reviews (tools/build-reviews.mjs) ---------- */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.review { margin: 0; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; gap: 10px; }
+.review-stars { color: #d99400; font-size: 20px; letter-spacing: 2px; line-height: 1; }
+.review-stars i { font-style: normal; color: var(--line); }
+.review blockquote { margin: 0; font-size: 17px; line-height: 1.8; flex: 1; overflow-wrap: anywhere; }
+.review figcaption span { color: var(--muted); font-size: 14px; margin-inline-start: 6px; }
+.reviews-note { text-align: center; color: var(--muted); margin: 24px 0 18px; }
+.reviews-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }

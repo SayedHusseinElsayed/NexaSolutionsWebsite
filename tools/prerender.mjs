@@ -31,7 +31,7 @@ export function prerender(OUT) {
   const link = (href, text) => `<a href="${href}">${esc(text)}</a>`;
   const footer = (en) => `<div class="container"><p>${en
     ? [link('pos-system-egypt.html', 'POS system'), link('supermarket-pos-system.html', 'Supermarket'), link('restaurant-pos-system.html', 'Restaurant'), link('cafe-pos-system.html', 'Cafe'), link('online-store-egypt.html', 'Online store')].join(' · ')
-    : [link('index.html', 'الرئيسية'), ...Object.values(P).map((p) => link(p.page, p.name)), link('solutions.html', 'حلول حسب النشاط'), link('customers.html', 'عملاؤنا'), link('updates.html', 'آخر التحديثات'), link('videos.html', 'الفيديوهات')].join(' · ')
+    : [link('index.html', 'الرئيسية'), ...Object.values(P).map((p) => link(p.page, p.name)), link('solutions.html', 'حلول حسب النشاط'), link('customers.html', 'عملاؤنا'), link('updates.html', 'آخر التحديثات'), link(`${D.reviewsUrl}/`, 'تقييمات العملاء'), link('videos.html', 'الفيديوهات')].join(' · ')
   }</p><p>Nexa Solutions — ${en ? 'New Minya, Egypt' : esc(D.address)} — ${link(`tel:${D.phone}`, D.phone)} — ${link(`https://wa.me/${D.whatsapp}`, en ? 'WhatsApp' : 'واتساب')}</p></div>`;
 
   let blocks = 0;
