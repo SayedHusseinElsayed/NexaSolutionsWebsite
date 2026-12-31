@@ -5,13 +5,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { writeSharePages } from './build-gallery.mjs';
+import { prerender } from './prerender.mjs';
+import { INDEXNOW_KEY } from './indexnow.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const OUT = path.join(ROOT, 'dist');
 const PUBLIC = [
   // every page at the root (hand-written pages and the generated «حلول» pages)
   ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
-  'robots.txt', 'sitemap.xml', '_redirects', '_headers', 'sw.js', 'favicon.ico',
+  'robots.txt', 'sitemap.xml', 'llms.txt', '_redirects', '_headers', 'sw.js', 'favicon.ico',
   'assets', 'knowledge/kb.json', 'knowledge/kb.md', 'brand/nexa-logo-kit',
 ];
 
@@ -25,6 +27,11 @@ for (const item of PUBLIC) {
 }
 console.log(`dist/: ${files} entries`);
 console.log(`gallery: ${writeSharePages(OUT)} share pages`);
+
+// Content that main.js draws is also written into the HTML, for crawlers that do not run JavaScript.
+console.log(`prerender: ${prerender(OUT)} blocks`);
+// Proves to IndexNow (Bing and others) that we own the site; the key is public by design.
+fs.writeFileSync(path.join(OUT, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 
 // Cache-busting: browsers keep style.css and the scripts for hours, so a page could load a new
 // script with an old stylesheet. Every CSS/JS link in the published pages gets ?v=<content hash>,

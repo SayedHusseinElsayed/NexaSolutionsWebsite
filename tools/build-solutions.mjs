@@ -3,6 +3,8 @@
 //   solutions.html     the hub that links to all of them
 //   index.html         the block between <!-- solutions:start --> and <!-- solutions:end -->
 //   <slug>.html        English pages from tools/solutions-en.mjs
+//   <slug>.html        buying guides from tools/guides.mjs
+//   llms.txt           short map of the site for AI assistants
 //   sitemap.xml        every public page; lastmod moves only when that page's content changes
 //                      (hashes kept in tools/lastmod.json — commit it)
 // Run by `npm run build` before build-knowledge and build-site.
@@ -13,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { SOLUTIONS } from './solutions.mjs';
 import { SOLUTIONS_EN } from './solutions-en.mjs';
+import { GUIDES } from './guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -198,6 +201,80 @@ ${s.related.map((r) => bySlug[r]).filter(Boolean).map((r) => `          <a class
 ${foot}`;
 }
 
+// Long-form buying guide (tools/guides.mjs)
+function guidePage(g) {
+  const p = P[g.product];
+  const url = `${SITE}/${g.slug}`;
+  const image = `${SITE}/assets/img/share/${g.product}-og.png`;
+  const jsonld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, url, image, inLanguage: 'ar',
+      author: { '@type': 'Organization', '@id': SITE + '/#org', name: 'Nexa Solutions', url: SITE + '/' },
+      publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: 'Nexa Solutions', url: SITE + '/' }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    },
+    breadcrumb([['الرئيسية', SITE + '/'], ['حلول حسب النشاط', SITE + '/solutions'], [g.keyword, url]])
+  ];
+  const body = (s) => (s.paras || []).map((t) => `          <p>${esc(t)}</p>`).join('\n') +
+    (s.list ? `          <ul>\n${s.list.map(([b, t, link]) => `            <li><b>${link ? `<a href="${link}.html">${esc(b)}</a>` : esc(b)}</b> ${esc(t)}</li>`).join('\n')}\n          </ul>` : '') +
+    (s.table ? `          <div class="table-scroll"><table>\n            <thead><tr>${s.table.head.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>\n            <tbody>\n${s.table.rows.map(([h, ...c]) => `              <tr><th scope="row">${esc(h)}</th>${c.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('\n')}\n            </tbody>\n          </table></div>` : '');
+  return `${head({ title: g.title, description: g.description, url, image, jsonld })}
+<body data-page="solutions" class="t-${g.product}">
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head sol-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a> ‹ <a href="solutions.html">حلول حسب النشاط</a> ‹ <span>${esc(g.keyword)}</span></nav>
+        <span class="eyebrow">${esc(g.eyebrow)}</span>
+        <h1>${g.h1}</h1>
+        <p>${esc(g.lead)}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="guide">
+          <p class="guide-note">${esc(g.note)}</p>
+${g.sections.map((s) => `          <h2>${esc(s.h)}</h2>\n${body(s)}`).join('\n')}
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="download">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">التجربة المجانية</span><h2 class="title">جرّب ${esc(p.name)} ${esc(p.trial.days)} أيام مجاناً</h2><p>حمّل البرنامج مباشرة، من غير حساب ومن غير بيانات دفع.</p></div>
+        <div data-trial="${g.product}"></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">أسئلة شائعة</span><h2 class="title">أسئلة قبل الشراء</h2></div>
+        <div class="faq">
+${g.faq.map(([q, a]) => `          <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head reveal"><h2 class="title">شوف البرنامج المناسب لنشاطك</h2></div>
+        <div class="sol-links">
+${g.related.map((r) => solLink(bySlug[r])).join('\n')}
+        </div>
+      </div>
+    </section>
+  </main>
+${foot}`;
+}
+
+const solLink = (s, indent = '          ') => `${indent}<a class="sol-link t-${s.product}" href="${s.slug}.html"><img src="${P[s.product].logo}" alt="" width="36" height="36"><span><b>${esc(s.keyword)}</b><small>${esc(s.sub || s.eyebrow)}</small></span></a>`;
+
 // English page: no assistant and no Arabic trial card; main.js draws an English header and footer.
 function pageEn(s) {
   const p = P[s.product];
@@ -271,7 +348,7 @@ ${foot.replace(/.*assistant\.js.*\n/, '')}`;
 }
 
 function linksGrid(indent) {
-  return SOLUTIONS.map((s) => `${indent}<a class="sol-link t-${s.product}" href="${s.slug}.html"><img src="${P[s.product].logo}" alt="" width="36" height="36"><span><b>${esc(s.keyword)}</b><small>${esc(s.sub || s.eyebrow)}</small></span></a>`).join('\n');
+  return [...SOLUTIONS, ...GUIDES].map((s) => solLink(s, indent)).join('\n');
 }
 
 function hub() {
@@ -317,6 +394,7 @@ ${foot}`;
 // --- write pages ---
 for (const s of SOLUTIONS) write(`${s.slug}.html`, page(s));
 for (const s of SOLUTIONS_EN) write(`${s.slug}.html`, pageEn(s));
+for (const g of GUIDES) write(`${g.slug}.html`, guidePage(g));
 write('solutions.html', hub());
 
 // --- home page links block ---
@@ -385,6 +463,7 @@ const lastmod = {};
 const urls = [
   ['', '1.0'], ['bexa', '0.9'], ['bexa-gallery', '0.8'], ['foodexa', '0.9'], ['foodexa-gallery', '0.8'], ['storexa', '0.9'], ['customers', '0.8'], ['solutions', '0.8'],
   ...SOLUTIONS.map((s) => [s.slug, '0.8']),
+  ...GUIDES.map((g) => [g.slug, '0.8']),
   ...SOLUTIONS_EN.map((s) => [s.slug, '0.8']),
   ['updates', '0.6'], ['videos', '0.6']
 ];
@@ -400,6 +479,35 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, pr]) => `  <url><loc>${SITE}/${u}</loc><lastmod>${lastmod[u].date}</lastmod><priority>${pr}</priority></url>`).join('\n')}
 </urlset>
+`);
+
+// --- llms.txt: a short, factual map of the site for AI assistants ---
+const item = (name, slug, note) => `- [${name}](${SITE}/${slug}): ${note}`;
+write('llms.txt', `# Nexa Solutions
+
+> شركة مصرية في المنيا الجديدة بتطوّر برامج عربية للمحلات والمطاعم والمتاجر الإلكترونية، وبتخدم كل محافظات مصر. Egyptian company that builds Arabic POS, inventory, accounting, restaurant and online-store software.
+
+- الهاتف وواتساب: ${D.phone} (https://wa.me/${D.whatsapp})
+- فيسبوك: ${D.facebook}
+- الأسعار: عرض سعر على واتساب حسب عدد الأجهزة والفروع. Bexa وFoodexa ليهم تجربة مجانية ${P.bexa.trial.days} أيام.
+- Bexa وFoodexa بيشتغلوا على ويندوز، والبيع شغال من غير إنترنت.
+
+## المنتجات
+${Object.entries(P).map(([k, p]) => item(p.name, k, p.tagline)).join('\n')}
+
+## حلول حسب النشاط
+${SOLUTIONS.map((s) => item(s.keyword, s.slug, s.description)).join('\n')}
+
+## أدلة
+${GUIDES.map((g) => item(g.keyword, g.slug, g.description)).join('\n')}
+
+## English
+${SOLUTIONS_EN.map((s) => item(s.keyword, s.slug, s.description)).join('\n')}
+
+## معلومات إضافية
+${item('عملاؤنا', 'customers', 'محلات ومطاعم شغالة ببرامجنا')}
+${item('آخر التحديثات', 'updates', 'الجديد في كل برنامج')}
+${item('كل المعلومات في ملف واحد', 'knowledge/kb.md', 'المميزات والأسئلة الشائعة والتحديثات كاملة')}
 `);
 
 console.log(`solutions: ${SOLUTIONS.length} Arabic + ${SOLUTIONS_EN.length} English pages + hub, sitemap: ${urls.length} URLs`);

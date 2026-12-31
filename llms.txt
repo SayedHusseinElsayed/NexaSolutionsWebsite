@@ -1,0 +1,44 @@
+# Nexa Solutions
+
+> شركة مصرية في المنيا الجديدة بتطوّر برامج عربية للمحلات والمطاعم والمتاجر الإلكترونية، وبتخدم كل محافظات مصر. Egyptian company that builds Arabic POS, inventory, accounting, restaurant and online-store software.
+
+- الهاتف وواتساب: 01041213020 (https://wa.me/201041213020)
+- فيسبوك: https://facebook.com/NexaSolutitions
+- الأسعار: عرض سعر على واتساب حسب عدد الأجهزة والفروع. Bexa وFoodexa ليهم تجربة مجانية 7 أيام.
+- Bexa وFoodexa بيشتغلوا على ويندوز، والبيع شغال من غير إنترنت.
+
+## المنتجات
+- [Bexa POS](https://nexamasr.com/bexa): برنامج كاشير ومخزون وحسابات عربي — يعمل بدون إنترنت ودفعة واحدة
+- [Foodexa](https://nexamasr.com/foodexa): نظام مطاعم وكافيهات: كاشير + منيو QR + تطبيق الويتر + تطبيق المالك
+- [Storexa](https://nexamasr.com/storexa): متجرك الإلكتروني في مصر: دفع عند الاستلام بدون خسارة، InstaPay، وشحن لكل محافظة
+
+## حلول حسب النشاط
+- [برنامج كاشير](https://nexamasr.com/cashier-program): سيستم كاشير ونقاط بيع (POS) عربي بالكامل لأي محل في مصر: باركود، طباعة فواتير، مخزون، حسابات، ورديات، وتطبيق موبايل للمالك. بيشتغل من غير إنترنت، وجرّبه 7 أيام مجاناً.
+- [برنامج مبيعات](https://nexamasr.com/sales-program): برنامج مبيعات عربي للمحلات والشركات في مصر: فواتير بيع وشراء، جملة وقطاعي، آجل وتحصيل، حسابات عملاء وموردين، عمولات البائعين، وتقارير أرباح. من غير إنترنت، وتجربة 7 أيام مجاناً.
+- [برنامج إدارة محلات](https://nexamasr.com/shop-management-program): برنامج محل عربي لإدارة المحلات التجارية في مصر: كاشير ومخزون وموظفين وورديات ومصروفات وفروع، وتطبيق موبايل لصاحب المحل. بيشتغل من غير إنترنت وجرّبه 7 أيام مجاناً.
+- [برنامج سوبر ماركت](https://nexamasr.com/supermarket-pos): برنامج سوبر ماركت وبقالة عربي: بيع سريع بالباركود، أصناف الميزان، سعر جملة وقطاعي، تاريخ الصلاحية، تنبيهات النواقص، وأكتر من كاشير على نفس البيانات. جرّبه مجاناً.
+- [برنامج محلات ملابس](https://nexamasr.com/clothing-store-pos): برنامج كاشير لمحلات الملابس والأحذية والبوتيكات: مقاسات وألوان لكل موديل، باركود وملصقات، استبدال ومرتجعات، عروض ونقاط ولاء، وربط بمتجر أونلاين. جرّبه مجاناً.
+- [برنامج محلات موبايلات](https://nexamasr.com/mobile-shop-pos): برنامج كاشير ومخزون لمحلات الموبايلات والإكسسوارات والإلكترونيات: باركود، موردين وآجل، صيانة كخدمة، خدمات الدفع الإلكتروني فوري وأمان ومصاري، وتقارير أرباح. جرّبه مجاناً.
+- [برنامج مكتبات](https://nexamasr.com/bookstore-pos): برنامج مكتبات عربي لإدارة الأدوات المكتبية والكتب: آلاف الأصناف بالباركود، بحث ذكي بيفهم الغلط في الكتابة، وحدات بيع (علبة وقطعة)، موسم المدارس، وتقارير. جرّبه مجاناً.
+- [برنامج محلات عطور ومستحضرات تجميل](https://nexamasr.com/cosmetics-store-pos): برنامج كاشير لمحلات العطور ومستحضرات التجميل والإكسسوارات: تاريخ الصلاحية والتشغيلة، باركود، عروض ونقاط ولاء، أصناف مُصنّعة (تعبئة العطور)، وبيع أونلاين. جرّبه مجاناً.
+- [برنامج محلات منظفات وأدوات منزلية](https://nexamasr.com/home-goods-pos): برنامج كاشير ومخزون لمحلات المنظفات والأدوات المنزلية والأدوات الصحية والتشطيبات: جملة وقطاعي، وحدات بيع، آجل للعملاء والموردين، وتقارير. جرّبه مجاناً.
+- [برنامج محلات أدوات صحية وسيراميك](https://nexamasr.com/sanitary-ware-ceramics-pos): أفضل برنامج كاشير ومخازن وحسابات لمحلات ومعارض الأدوات الصحية والسيراميك والبورسلين والتشطيبات في مصر: جملة وقطاعي، بيع بالكرتونة وبالقطعة، آجل للمقاولين، حسابات موردين، فروع ومخازن. جرّب Bexa POS مجاناً.
+- [برنامج معارض أثاث ومفروشات](https://nexamasr.com/furniture-store-pos): برنامج لمعارض الأثاث والمفروشات: فواتير A4 بشعارك، بيع بالآجل ومتابعة الدفعات، حسابات عملاء وموردين، ربط الفروع، وبيع أونلاين بمتجر إلكتروني. جرّبه مجاناً.
+- [برنامج حسابات ومخازن](https://nexamasr.com/accounting-inventory-program): برنامج حسابات ومخازن عربي: شجرة حسابات وقيود يومية تلقائية، ميزانية وقائمة دخل، أصول ثابتة وإهلاك، خزن متعددة، ضريبة القيمة المضافة، وجرد ومشتريات. جرّبه مجاناً.
+- [برنامج مطاعم](https://nexamasr.com/restaurant-system): برنامج مطاعم عربي: كاشير للصالة والتيك أواي والتوصيل، طاولات، طباعة المطبخ لكل قسم، منيو QR يطلب منه الزبون، تطبيق الويتر، وصفات وتكلفة الأكل، وتطبيق المالك. جرّبه مجاناً.
+- [برنامج كافيهات](https://nexamasr.com/cafe-pos): برنامج كافيهات عربي: طاولات بتايمر، منيو QR، تطبيق الويتر ونداء الويتر، إضافات وأحجام للمشروبات، ورديات وجرد كاش، وتطبيق المالك يتابع من أي مكان. جرّبه مجاناً.
+
+## أدلة
+- [أفضل برنامج كاشير في مصر](https://nexamasr.com/best-cashier-program-egypt): دليل عملي لصاحب المحل قبل شراء برنامج كاشير أو مبيعات في مصر: الفرق بين برنامج الجهاز والأونلاين، إيه اللي بيحدد السعر، 8 أسئلة تسألها لأي شركة، وإزاي تجرّب صح.
+
+## English
+- [POS system](https://nexamasr.com/pos-system-egypt): Arabic POS system for shops in Egypt: barcode sales, inventory, accounting, shifts and an owner mobile app. Works offline on Windows. Free 7-day trial.
+- [Supermarket system](https://nexamasr.com/supermarket-pos-system): Supermarket and grocery system in Egypt: fast barcode checkout, scale barcodes, expiry dates, wholesale and retail prices, several cashiers. Free 7-day trial.
+- [Restaurant POS](https://nexamasr.com/restaurant-pos-system): Restaurant system in Egypt: dine-in, takeaway and delivery, kitchen printing, QR menu ordering, waiter app, recipes and food cost. Free 7-day trial.
+- [Cafe system](https://nexamasr.com/cafe-pos-system): Cafe and coffee shop system in Egypt: table timers, QR menu, waiter call, drink sizes and extras, shifts, and an owner app. Free 7-day trial.
+- [Online store](https://nexamasr.com/online-store-egypt): Create an online store in Egypt without coding: cash on delivery, InstaPay, shipping rates per governorate and WhatsApp order confirmation. Free trial.
+
+## معلومات إضافية
+- [عملاؤنا](https://nexamasr.com/customers): محلات ومطاعم شغالة ببرامجنا
+- [آخر التحديثات](https://nexamasr.com/updates): الجديد في كل برنامج
+- [كل المعلومات في ملف واحد](https://nexamasr.com/knowledge/kb.md): المميزات والأسئلة الشائعة والتحديثات كاملة

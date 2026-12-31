@@ -15,6 +15,9 @@
 | `customers.html` | عملاؤنا — كل العملاء من `customers` في `data.js` مع تصفية حسب المنتج (`?product=bexa` أو `foodexa` أو `storexa`) |
 | `videos.html` | مكتبة الفيديوهات مع تصفية حسب المنتج والنوع |
 | `pos-system-egypt` و`supermarket-pos-system` و`restaurant-pos-system` و`cafe-pos-system` و`online-store-egypt` | صفحات إنجليزي للي بيبحث بالإنجليزي، بتتولّد من `tools/solutions-en.mjs` (و`tools/lastmod.json` بيحفظ تاريخ تعديل كل صفحة لـ `sitemap.xml`) |
+| `best-cashier-program-egypt.html` | دليل اختيار برنامج كاشير، بيتولّد من `tools/guides.mjs` |
+| `llms.txt` | ملخص الموقع للمساعدات الذكية، بيتولّد مع الـ build. و`tools/prerender.mjs` بيكتب المميزات والعملاء والتحديثات جوه الـ HTML للزواحف اللي مش بتشغّل JavaScript |
+| `npm run indexnow` | بعد ما النشر يخلص: بيبلّغ Bing بالصفحات اللي اتغيرت (`-- all` لكل الصفحات) |
 | `404.html` | صفحة غير موجودة |
 
 كل صفحة منتج فيها: «كل المميزات» (كتالوج كامل بالبحث)، «التجربة المجانية»، و«شارك» (صورة جاهزة للمشاركة + روابط واتساب وفيسبوك).

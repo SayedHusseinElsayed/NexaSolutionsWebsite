@@ -1,7 +1,7 @@
 {
  "": {
-  "hash": "5dc6aee19f4d",
-  "date": "2026-12-26"
+  "hash": "1002193457f1",
+  "date": "2026-12-31"
  },
  "bexa": {
   "hash": "9dac9331b588",
@@ -28,16 +28,24 @@
   "date": "2026-12-26"
  },
  "solutions": {
-  "hash": "34fe520f2f37",
-  "date": "2026-12-26"
+  "hash": "bf094ae01887",
+  "date": "2026-12-31"
  },
  "cashier-program": {
-  "hash": "38c1da3a1e11",
-  "date": "2026-12-26"
+  "hash": "2e5811de53f8",
+  "date": "2026-12-31"
+ },
+ "sales-program": {
+  "hash": "86cefdf72260",
+  "date": "2026-12-31"
+ },
+ "shop-management-program": {
+  "hash": "9333b75e0487",
+  "date": "2026-12-31"
  },
  "supermarket-pos": {
-  "hash": "6f9d7c4b1fc9",
-  "date": "2026-12-26"
+  "hash": "5c5d97b5311d",
+  "date": "2026-12-31"
  },
  "clothing-store-pos": {
   "hash": "7220c010d27f",
@@ -78,6 +86,10 @@
  "cafe-pos": {
   "hash": "da116037c729",
   "date": "2026-12-26"
+ },
+ "best-cashier-program-egypt": {
+  "hash": "717c0980b448",
+  "date": "2026-12-31"
  },
  "pos-system-egypt": {
   "hash": "f7b7a211891b",

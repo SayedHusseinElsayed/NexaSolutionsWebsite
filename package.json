@@ -5,6 +5,7 @@
   "description": "Nexa Solutions website (static) + AI assistant function for Cloudflare Pages",
   "scripts": {
     "build": "node tools/build-gallery.mjs && node tools/build-solutions.mjs && node tools/build-knowledge.mjs && node tools/build-site.mjs",
+    "indexnow": "node tools/indexnow.mjs",
     "posters": "powershell -File tools/posters/render.ps1"
   },
   "dependencies": {
