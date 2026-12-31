@@ -421,6 +421,7 @@ const ORG = {
   contactPoint: { '@type': 'ContactPoint', telephone: '+201041213020', contactType: 'sales', areaServed: 'EG', availableLanguage: ['ar'] },
   sameAs: [D.facebook].filter(Boolean)
 };
+const REVIEWS = JSON.parse(read('tools/reviews.json'));
 const productLd = (key, file) => {
   const p = P[key];
   const html = read(file);
@@ -430,6 +431,8 @@ const productLd = (key, file) => {
     applicationCategory: 'BusinessApplication', operatingSystem: key === 'storexa' ? 'Web' : 'Windows 10, Windows 11',
     inLanguage: 'ar', description: desc, image: `${SITE}/assets/img/share/${key}-og.png`,
     downloadUrl: p.trial ? p.trial.url : undefined, softwareVersion: p.trial ? p.trial.version : undefined,
+    // Same numbers as the visible reviews section on the page (tools/build-reviews.mjs)
+    aggregateRating: key === 'bexa' && REVIEWS.count ? { '@type': 'AggregateRating', ratingValue: REVIEWS.avg, ratingCount: REVIEWS.count, bestRating: 5, worstRating: 1 } : undefined,
     publisher: { '@id': SITE + '/#org' }
   };
 };
@@ -506,7 +509,7 @@ ${SOLUTIONS_EN.map((s) => item(s.keyword, s.slug, s.description)).join('\n')}
 
 ## معلومات إضافية
 ${item('عملاؤنا', 'customers', 'محلات ومطاعم شغالة ببرامجنا')}
-- [تقييمات عملاء Bexa](${D.reviewsUrl}/): آراء عملاء بترخيص مفعّل، تقييم واحد لكل عميل
+- [تقييمات عملاء Bexa](${D.reviewsUrl}/): متوسط ${REVIEWS.avg} من 5 من ${REVIEWS.count} تقييم
 ${item('آخر التحديثات', 'updates', 'الجديد في كل برنامج')}
 ${item('كل المعلومات في ملف واحد', 'knowledge/kb.md', 'المميزات والأسئلة الشائعة والتحديثات كاملة')}
 `);

@@ -1053,3 +1053,6 @@ a.info-row:hover { background: rgba(255,255,255,.1); }
 .review figcaption span { color: var(--muted); font-size: 14px; margin-inline-start: 6px; }
 .reviews-note { text-align: center; color: var(--muted); margin: 24px 0 18px; }
 .reviews-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.reviews-score { text-align: center; font-size: 18px; margin: 0 0 24px; }
+.reviews-score b { font-size: 40px; line-height: 1; }
+.reviews-score span { display: block; color: var(--muted); font-size: 16px; }
