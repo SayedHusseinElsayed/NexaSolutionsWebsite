@@ -1,6 +1,6 @@
 {
  "": {
-  "hash": "22d437d24c98",
+  "hash": "66e116d0ee05",
   "date": "2027-01-02"
  },
  "bexa": {
@@ -24,7 +24,7 @@
   "date": "2026-12-26"
  },
  "goldexa": {
-  "hash": "943cd618fb9b",
+  "hash": "9657aee4dce4",
   "date": "2027-01-02"
  },
  "goldexa-gallery": {
@@ -36,7 +36,7 @@
   "date": "2026-12-31"
  },
  "solutions": {
-  "hash": "ca35fcb09783",
+  "hash": "90c98e894224",
   "date": "2027-01-02"
  },
  "cashier-program": {
@@ -95,29 +95,49 @@
   "hash": "da116037c729",
   "date": "2026-12-26"
  },
+ "gold-shop-accounting": {
+  "hash": "f5d3ecdf3a1a",
+  "date": "2027-01-02"
+ },
+ "jewelry-store-program": {
+  "hash": "f28862ef3229",
+  "date": "2027-01-02"
+ },
+ "silver-shop-program": {
+  "hash": "c886bac92687",
+  "date": "2027-01-02"
+ },
  "best-cashier-program-egypt": {
   "hash": "717c0980b448",
   "date": "2026-12-31"
  },
+ "best-gold-shop-software-egypt": {
+  "hash": "2d26dc59bba5",
+  "date": "2027-01-02"
+ },
  "pos-system-egypt": {
-  "hash": "f7b7a211891b",
-  "date": "2026-12-29"
+  "hash": "ef1414ea96c7",
+  "date": "2027-01-02"
  },
  "supermarket-pos-system": {
-  "hash": "70acb288cbd0",
-  "date": "2026-12-29"
+  "hash": "e5948e696662",
+  "date": "2027-01-02"
  },
  "restaurant-pos-system": {
-  "hash": "7eb143dc9191",
-  "date": "2026-12-28"
+  "hash": "4c8cee084120",
+  "date": "2027-01-02"
  },
  "cafe-pos-system": {
-  "hash": "5b11dc80de58",
-  "date": "2026-12-28"
+  "hash": "3dc9be914c17",
+  "date": "2027-01-02"
  },
  "online-store-egypt": {
-  "hash": "355fb4796e5d",
-  "date": "2026-12-26"
+  "hash": "73b91b1f792c",
+  "date": "2027-01-02"
+ },
+ "gold-jewelry-shop-system-egypt": {
+  "hash": "c4ce42b92703",
+  "date": "2027-01-02"
  },
  "updates": {
   "hash": "e980ac9d9a67",

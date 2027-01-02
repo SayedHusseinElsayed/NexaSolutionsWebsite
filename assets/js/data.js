@@ -53,7 +53,7 @@ window.NEXA = {
     storexa: { name: 'Storexa',  ar: 'ستوريكسا', page: 'storexa.html', logo: 'assets/img/brand/storexa.svg', color: 'storexa',
       tagline: 'متجرك الإلكتروني في مصر: دفع عند الاستلام بدون خسارة، InstaPay، وشحن لكل محافظة' },
     goldexa: { name: 'Goldexa',  ar: 'جولديكسا', page: 'goldexa.html', logo: 'assets/img/brand/goldexa.svg', color: 'goldexa',
-      tagline: 'برنامج محلات الذهب والفضة: بيع واستبدال، وحسابات بالجرام والجنيه، ومكسبك الحقيقي بعد التعويض',
+      tagline: 'برنامج محلات الذهب والمجوهرات والفضة: بيع واستبدال، وحسابات بالجرام والجنيه، ومكسبك الحقيقي بعد التعويض',
       // No `login`: the owner account is made on the first run.
       trial: {
         url: 'https://updates.nexamasr.com/goldexa/Goldexa-Setup-0.9.0.exe',

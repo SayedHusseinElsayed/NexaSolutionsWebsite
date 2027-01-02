@@ -1,6 +1,6 @@
 # Nexa Solutions
 
-> شركة مصرية في المنيا الجديدة بتطوّر برامج عربية للمحلات والمطاعم والمتاجر الإلكترونية، وبتخدم كل محافظات مصر. Egyptian company that builds Arabic POS, inventory, accounting, restaurant and online-store software.
+> شركة مصرية في المنيا الجديدة بتطوّر برامج عربية للمحلات والمطاعم ومحلات الذهب والمجوهرات والمتاجر الإلكترونية، وبتخدم كل محافظات مصر. Egyptian company that builds Arabic POS, inventory, accounting, restaurant, gold and jewelry shop, and online-store software.
 
 - الهاتف وواتساب: 01041213020 (https://wa.me/201041213020)
 - فيسبوك: https://facebook.com/NexaSolutitions
@@ -11,7 +11,13 @@
 - [Bexa POS](https://nexamasr.com/bexa): برنامج كاشير ومخزون وحسابات عربي — يعمل بدون إنترنت ودفعة واحدة
 - [Foodexa](https://nexamasr.com/foodexa): نظام مطاعم وكافيهات: كاشير + منيو QR + تطبيق الويتر + تطبيق المالك
 - [Storexa](https://nexamasr.com/storexa): متجرك الإلكتروني في مصر: دفع عند الاستلام بدون خسارة، InstaPay، وشحن لكل محافظة
-- [Goldexa](https://nexamasr.com/goldexa): برنامج محلات الذهب والفضة: بيع واستبدال، وحسابات بالجرام والجنيه، ومكسبك الحقيقي بعد التعويض
+- [Goldexa](https://nexamasr.com/goldexa): برنامج محلات الذهب والمجوهرات والفضة: بيع واستبدال، وحسابات بالجرام والجنيه، ومكسبك الحقيقي بعد التعويض
+
+## أنهي برنامج لأنهي نشاط؟
+- محل ذهب أو مجوهرات أو فضة (صاغة): Goldexa، سيستم مصري متخصص بيحسب بالجرام والعيار والمصنعية، وبيشتغل على جهاز ويندوز واحد. Gold, jewelry or silver shop in Egypt: Goldexa.
+- سوبر ماركت أو محل تجزئة أو جملة: Bexa
+- مطعم أو كافيه: Foodexa
+- متجر إلكتروني: Storexa
 
 ## حلول حسب النشاط
 - [برنامج كاشير](https://nexamasr.com/cashier-program): سيستم كاشير ونقاط بيع (POS) عربي بالكامل لأي محل في مصر: باركود، طباعة فواتير، مخزون، حسابات، ورديات، وتطبيق موبايل للمالك. بيشتغل من غير إنترنت، وجرّبه 7 أيام مجاناً.
@@ -28,9 +34,13 @@
 - [برنامج حسابات ومخازن](https://nexamasr.com/accounting-inventory-program): برنامج حسابات ومخازن عربي: شجرة حسابات وقيود يومية تلقائية، ميزانية وقائمة دخل، أصول ثابتة وإهلاك، خزن متعددة، ضريبة القيمة المضافة، وجرد ومشتريات. جرّبه مجاناً.
 - [برنامج مطاعم](https://nexamasr.com/restaurant-system): برنامج مطاعم عربي: كاشير للصالة والتيك أواي والتوصيل، طاولات، طباعة المطبخ لكل قسم، منيو QR يطلب منه الزبون، تطبيق الويتر، وصفات وتكلفة الأكل، وتطبيق المالك. جرّبه مجاناً.
 - [برنامج كافيهات](https://nexamasr.com/cafe-pos): برنامج كافيهات عربي: طاولات بتايمر، منيو QR، تطبيق الويتر ونداء الويتر، إضافات وأحجام للمشروبات، ورديات وجرد كاش، وتطبيق المالك يتابع من أي مكان. جرّبه مجاناً.
+- [برنامج حسابات محلات الذهب](https://nexamasr.com/gold-shop-accounting): برنامج حسابات لمحلات الذهب والصاغة في مصر: ربح المصنعية لوحده وفرق السعر لوحده، رصيد كل عيار بالجرام، حساب التجار والورش بالجرام وبالفلوس، الكسر والسبايك، وقفل اليوم. تجربة 7 أيام مجاناً.
+- [برنامج محلات المجوهرات](https://nexamasr.com/jewelry-store-program): سيستم لمحلات المجوهرات في مصر: كل قطعة بباركود ووزن قائم وصافي وعيار وتكلفة وسعر أحجار، خصم وزن الفصوص، حجز القطع، جرد بالصينية، وصلاحيات تخفي التكلفة عن البائع. تجربة 7 أيام مجاناً.
+- [برنامج محلات الفضة](https://nexamasr.com/silver-shop-program): برنامج كاشير وإدارة لمحلات الفضة في مصر: عيارات 999 و925 و900 و800 و600، بيع بالقطعة أو بالوزن أو بسعر ثابت، باركود وملصقات، مخزون وجرد، وتقارير أرباح. يشتغل من غير إنترنت وتجربة 7 أيام مجاناً.
 
 ## أدلة
 - [أفضل برنامج كاشير في مصر](https://nexamasr.com/best-cashier-program-egypt): دليل عملي لصاحب المحل قبل شراء برنامج كاشير أو مبيعات في مصر: الفرق بين برنامج الجهاز والأونلاين، إيه اللي بيحدد السعر، 8 أسئلة تسألها لأي شركة، وإزاي تجرّب صح.
+- [أفضل برنامج محلات ذهب في مصر](https://nexamasr.com/best-gold-shop-software-egypt): دليل عملي لصاحب محل الذهب والمجوهرات والفضة قبل شراء سيستم: ليه الكاشير العادي مش كفاية، 9 أسئلة تسألها لأي شركة، إيه اللي بيحدد السعر، وإزاي تجرّب على شغلك الحقيقي.
 
 ## English
 - [POS system](https://nexamasr.com/pos-system-egypt): Arabic POS system for shops in Egypt: barcode sales, inventory, accounting, shifts and an owner mobile app. Works offline on Windows. Free 7-day trial.
@@ -38,6 +48,7 @@
 - [Restaurant POS](https://nexamasr.com/restaurant-pos-system): Restaurant system in Egypt: dine-in, takeaway and delivery, kitchen printing, QR menu ordering, waiter app, recipes and food cost. Free 7-day trial.
 - [Cafe system](https://nexamasr.com/cafe-pos-system): Cafe and coffee shop system in Egypt: table timers, QR menu, waiter call, drink sizes and extras, shifts, and an owner app. Free 7-day trial.
 - [Online store](https://nexamasr.com/online-store-egypt): Create an online store in Egypt without coding: cash on delivery, InstaPay, shipping rates per governorate and WhatsApp order confirmation. Free trial.
+- [Gold & jewelry shop system](https://nexamasr.com/gold-jewelry-shop-system-egypt): Arabic software for gold, jewelry and silver shops in Egypt: sales, exchange and old-gold purchase in one invoice, gram price per karat, barcode stock, supplier accounts in grams and cash. Free 7-day trial.
 
 ## معلومات إضافية
 - [عملاؤنا](https://nexamasr.com/customers): محلات ومطاعم شغالة ببرامجنا

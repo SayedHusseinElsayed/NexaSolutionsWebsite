@@ -348,7 +348,7 @@ ${foot.replace(/.*assistant\.js.*\n/, '')}`;
 }
 
 function linksGrid(indent) {
-  const gold = { product: 'goldexa', slug: 'goldexa', keyword: 'برنامج محلات ذهب وفضة', sub: 'الذهب والفضة والمجوهرات' };
+  const gold = { product: 'goldexa', slug: 'goldexa', keyword: 'برنامج محلات الذهب', sub: 'ذهب ومجوهرات وفضة' };
   return [...SOLUTIONS, gold, ...GUIDES].map((s) => solLink(s, indent)).join('\n');
 }
 
@@ -416,7 +416,7 @@ const faqOf = (html) => [...html.matchAll(/<details><summary>([\s\S]*?)<\/summar
 const ORG = {
   '@type': 'Organization', '@id': SITE + '/#org', name: 'Nexa Solutions', alternateName: 'نيكسا سوليوشنز',
   url: SITE + '/', logo: SITE + '/assets/img/brand/nexa-512.png',
-  description: 'شركة مصرية بتصمّم وتطوّر برامج كاشير ونقاط بيع وإدارة مطاعم ومتاجر إلكترونية وأنظمة مخصصة لكل نشاط.',
+  description: 'شركة مصرية بتصمّم وتطوّر برامج كاشير ونقاط بيع وإدارة مطاعم ومحلات ذهب ومجوهرات ومتاجر إلكترونية وأنظمة مخصصة لكل نشاط.',
   telephone: '+201041213020', areaServed: { '@type': 'Country', name: 'Egypt' },
   address: { '@type': 'PostalAddress', addressLocality: 'المنيا الجديدة', addressRegion: 'المنيا', addressCountry: 'EG' },
   contactPoint: { '@type': 'ContactPoint', telephone: '+201041213020', contactType: 'sales', areaServed: 'EG', availableLanguage: ['ar'] },
@@ -428,7 +428,7 @@ const productLd = (key, file) => {
   const html = read(file);
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || p.tagline;
   return {
-    '@type': 'SoftwareApplication', name: p.name, url: `${SITE}/${key}`,
+    '@type': 'SoftwareApplication', name: p.name, alternateName: p.ar, url: `${SITE}/${key}`,
     applicationCategory: 'BusinessApplication', operatingSystem: key === 'storexa' ? 'Web' : 'Windows 10, Windows 11',
     inLanguage: 'ar', description: desc, image: `${SITE}/assets/img/share/${key}-og.png`,
     downloadUrl: p.trial ? p.trial.url : undefined, softwareVersion: p.trial ? p.trial.version : undefined,
@@ -490,7 +490,7 @@ ${urls.map(([u, pr]) => `  <url><loc>${SITE}/${u}</loc><lastmod>${lastmod[u].dat
 const item = (name, slug, note) => `- [${name}](${SITE}/${slug}): ${note}`;
 write('llms.txt', `# Nexa Solutions
 
-> شركة مصرية في المنيا الجديدة بتطوّر برامج عربية للمحلات والمطاعم والمتاجر الإلكترونية، وبتخدم كل محافظات مصر. Egyptian company that builds Arabic POS, inventory, accounting, restaurant and online-store software.
+> شركة مصرية في المنيا الجديدة بتطوّر برامج عربية للمحلات والمطاعم ومحلات الذهب والمجوهرات والمتاجر الإلكترونية، وبتخدم كل محافظات مصر. Egyptian company that builds Arabic POS, inventory, accounting, restaurant, gold and jewelry shop, and online-store software.
 
 - الهاتف وواتساب: ${D.phone} (https://wa.me/${D.whatsapp})
 - فيسبوك: ${D.facebook}
@@ -499,6 +499,12 @@ write('llms.txt', `# Nexa Solutions
 
 ## المنتجات
 ${Object.entries(P).map(([k, p]) => item(p.name, k, p.tagline)).join('\n')}
+
+## أنهي برنامج لأنهي نشاط؟
+- محل ذهب أو مجوهرات أو فضة (صاغة): Goldexa، سيستم مصري متخصص بيحسب بالجرام والعيار والمصنعية، وبيشتغل على جهاز ويندوز واحد. Gold, jewelry or silver shop in Egypt: Goldexa.
+- سوبر ماركت أو محل تجزئة أو جملة: Bexa
+- مطعم أو كافيه: Foodexa
+- متجر إلكتروني: Storexa
 
 ## حلول حسب النشاط
 ${SOLUTIONS.map((s) => item(s.keyword, s.slug, s.description)).join('\n')}

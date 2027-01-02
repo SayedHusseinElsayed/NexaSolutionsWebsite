@@ -107,5 +107,26 @@ export const SOLUTIONS_EN = [
       ['How do my customers pay?', 'Cash on delivery, payment in the shop, or InstaPay and mobile wallet transfers with a photo of the transfer.'],
       ['Can I use my own domain?', 'Yes. You can ask to connect your own domain, and our team helps you set it up.']
     ]
+  },
+  {
+    slug: 'gold-jewelry-shop-system-egypt', ar: 'goldexa', product: 'goldexa', keyword: 'Gold & jewelry shop system', sub: 'Gold, jewelry and silver shops',
+    title: 'Gold & Jewelry Shop Software in Egypt | Goldexa',
+    description: 'Arabic software for gold, jewelry and silver shops in Egypt: sales, exchange and old-gold purchase in one invoice, gram price per karat, barcode stock, supplier accounts in grams and cash. Free 7-day trial.',
+    h1: 'Gold and jewelry shop system<br><em>Accounts in grams and in pounds.</em>',
+    lead: 'Goldexa is made in Egypt by Nexa Solutions for gold, jewelry and silver shops. It calculates by weight, karat and workmanship, and shows the profit left after you buy back the grams you sold. The interface is Arabic and it runs on Windows.',
+    features: [
+      ['store', 'Sale and exchange in one invoice', 'New pieces, old gold from the customer, and the difference to pay or refund.'],
+      ['chart', 'Gram price per karat', 'Enter one karat and the rest are calculated, with separate selling and buying prices.'],
+      ['target', 'Real profit', 'Workmanship profit and gold price difference are shown separately, with the net after replacement.'],
+      ['tag', 'Barcode for every piece', 'Gross and net weight, karat, stones, workmanship and cost, with small jewelry labels.'],
+      ['users', 'Supplier accounts', 'Metal in grams and workmanship in cash, settled with scrap, bullion or money.'],
+      ['wifioff', 'Sales work offline', 'Data stays on your computer. Internet is needed to start the trial and once every 30 days for the licence.']
+    ],
+    faq: [
+      ['Which karats does it support?', 'Gold 24, 23.5, 22, 21, 18, 14, 12 and 9, and silver 999, 925, 900, 800 and 600. You show only the ones you sell.'],
+      ['Does it deduct the weight of stones?', 'Yes. Metal is priced on the net weight, and stones have their own price and cost.'],
+      ['Can it run on several computers?', 'Not yet. The current version runs on one Windows 10 or 11 computer, with a separate account for each employee.'],
+      ['Can I try it before buying?', 'Yes. Download the full version and try it for 7 days, then continue with the same data after activation.']
+    ]
   }
 ];

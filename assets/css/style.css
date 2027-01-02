@@ -1110,3 +1110,9 @@ a.info-row:hover { background: rgba(255,255,255,.1); }
 .gd-foot { text-align: center; margin: 24px 0 0; color: #a5c0b9; }
 @media (max-width: 900px) { .gd-calc { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .gd-in, .gd-out { padding: 22px 18px; } .gd-in { gap: 14px 12px; } .gd-slip { padding: 20px 18px; } .gd-real b { font-size: 27px; } .gd-out .real b { font-size: 25px; } }
+
+/* Search keyword above the Goldexa headline (part of the h1) */
+.h1-kicker { display: block; font-size: .42em; font-weight: 700; line-height: 1.5; margin-bottom: 10px; opacity: .9; }
+/* Gold, jewelry and silver landing pages wear the Goldexa colours */
+body.t-goldexa .sol-head { background: radial-gradient(700px 420px at 80% 0%, rgba(31, 110, 94, .6), transparent 65%), radial-gradient(520px 380px at 0% 60%, rgba(211, 162, 60, .26), transparent 65%), #08211d; }
+body.t-goldexa .sol-head h1 em { color: #ecc873; }
