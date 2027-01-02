@@ -494,7 +494,7 @@ write('llms.txt', `# Nexa Solutions
 
 - الهاتف وواتساب: ${D.phone} (https://wa.me/${D.whatsapp})
 - فيسبوك: ${D.facebook}
-- الأسعار: عرض سعر على واتساب حسب عدد الأجهزة والفروع. Bexa وFoodexa ليهم تجربة مجانية ${P.bexa.trial.days} أيام، وتجربة Goldexa (${P.goldexa.trialRequest.days} أيام) بتتطلب على واتساب.
+- الأسعار: عرض سعر على واتساب حسب عدد الأجهزة والفروع. Bexa وFoodexa وGoldexa ليهم تجربة مجانية ${P.bexa.trial.days} أيام.
 - Bexa وFoodexa وGoldexa بيشتغلوا على ويندوز، والبيع شغال من غير إنترنت.
 
 ## المنتجات

@@ -222,15 +222,6 @@
   /* ---------- Free-trial download cards: <div data-trial="bexa" [data-compact]> ---------- */
   document.querySelectorAll('[data-trial]').forEach(function (box) {
     var key = box.getAttribute('data-trial'), p = P[key], t = p && p.trial;
-    if (!t && p && p.trialRequest) {          // no public installer yet: ask for it on WhatsApp
-      box.className = 'trial-card t-' + key + ' reveal';
-      box.innerHTML =
-        '<div class="trial-top"><img src="' + esc(p.logo) + '" alt="" width="56" height="56"><div><h3>نسخة ' + esc(p.name) + ' التجريبية</h3>' +
-          '<div class="trial-meta"><span>' + icon('windows') + 'Windows 10 / 11</span><span>' + icon('gift') + esc(p.trialRequest.days) + ' أيام مجاناً</span></div></div></div>' +
-        '<ol class="trial-steps">' + p.trialRequest.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-        '<div class="trial-actions"><a class="btn btn-wa" href="' + wa('مرحباً، عايز أجرّب برنامج ' + p.name + ' في محلي.\nاسم المحل: \nالمدينة: \nالشغل (ذهب / فضة / الاتنين): ') + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'اطلب النسخة التجريبية</a></div>';
-      return;
-    }
     if (!t) { box.remove(); return; }
     var compact = box.hasAttribute('data-compact');
     var login = !t.login ? '' : '<div class="trial-login"><div class="trial-login-head">' + icon('key') + 'بيانات الدخول التجريبية</div>' +

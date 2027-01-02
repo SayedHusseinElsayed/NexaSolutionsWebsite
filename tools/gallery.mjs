@@ -144,7 +144,6 @@ export const GALLERIES = [
   },
   {
     key: 'goldexa', name: 'Goldexa', dir: 'assets/img/gallery-goldexa/', color: '#0c2f2a', cover: 'home',
-    request: true,   // the trial is asked for on WhatsApp (data.js: trialRequest); remove once there is a download
     title: 'صور برنامج Goldexa | شاشات برنامج محلات الذهب والفضة',
     desc: 'شوف شاشات برنامج Goldexa لمحلات الذهب والفضة: البيع والاستبدال وأسعار الجرام ورصيد التعويض والجرد وحساب التجار والأرباح، وشارك أي صورة على واتساب.',
     inside: 'البيع والاستبدال والأسعار والجرد والأرباح',

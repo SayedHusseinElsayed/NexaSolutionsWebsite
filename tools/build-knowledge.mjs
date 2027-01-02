@@ -65,8 +65,6 @@ ${t.login ? `- بيانات الدخول التجريبية: ${t.login.map(r => 
 ${t.steps.map((s, i) => `  ${i + 1}. ${s}`).join('\n')}
 - الملف بيتحمّل مباشرة من سيرفر Nexa. لو ظهرت رسالة حماية Windows: «More info» ثم «Run anyway».
 - خطوات التثبيت بالصور على: ${SITE}/${k}#download`);
-  } else if (p.trialRequest) {
-    out.push(`## تجربة ${p.name} مجاناً\n- ${p.trialRequest.days} أيام، وبتتطلب على واتساب https://wa.me/${D.whatsapp}\n${p.trialRequest.steps.map((s, i) => `  ${i + 1}. ${s}`).join('\n')}`);
   }
 }
 

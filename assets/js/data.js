@@ -54,16 +54,15 @@ window.NEXA = {
       tagline: 'متجرك الإلكتروني في مصر: دفع عند الاستلام بدون خسارة، InstaPay، وشحن لكل محافظة' },
     goldexa: { name: 'Goldexa',  ar: 'جولديكسا', page: 'goldexa.html', logo: 'assets/img/brand/goldexa.svg', color: 'goldexa',
       tagline: 'برنامج محلات الذهب والفضة: بيع واستبدال، وحسابات بالجرام والجنيه، ومكسبك الحقيقي بعد التعويض',
-      // No public installer yet, so the card asks for the trial on WhatsApp. Once it is on the updates server
-      // (Goldexa: npm run release), add a `trial` like the ones above (no `login`: the owner account is made on
-      // first run) and the download card replaces this one.
-      trialRequest: {
-        days: 7,
+      // No `login`: the owner account is made on the first run.
+      trial: {
+        url: 'https://updates.nexamasr.com/goldexa/Goldexa-Setup-0.9.0.exe',
+        file: 'Goldexa-Setup-0.9.0.exe', version: '0.9.0', size: '88 MB', days: 7,
         steps: [
-          'ابعتلنا على واتساب اسم محلك، وشغلك ذهب ولا فضة ولا الاتنين.',
-          'نبعتلك البرنامج ونثبّته معاك، ونظبط الطابعة والميزان وقارئ الباركود.',
-          'نسجّل معاك الرصيد الافتتاحي: القطع والجرامات والفلوس وحسابات التجار.',
-          'تشتغل 7 أيام على البرنامج والدفتر مع بعض، وتقارن بنفسك.'
+          'اضغط «تحميل النسخة التجريبية» والملف هيتحمّل على جهازك على طول.',
+          'شغّل الملف واتبع خطوات التثبيت، والجهاز متوصل بالنت عشان التجربة تبدأ.',
+          'اكتب اسم محلك واعمل حساب المالك باسم وكلمة مرور من عندك.',
+          'اكتب سعر الجرام وسجّل بضاعتك، واشتغل على البرنامج والدفتر مع بعض وقارن.'
         ]
       } }
   },

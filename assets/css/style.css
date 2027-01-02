@@ -649,8 +649,8 @@ a.info-row:hover { background: rgba(255,255,255,.1); }
 .table-scroll { overflow-x: auto; border-radius: 18px; }
 
 /* ---------- Free-trial download card ---------- */
-.trial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-@media (max-width: 900px) { .trial-grid { grid-template-columns: 1fr; } }
+.trial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+@media (max-width: 1060px) { .trial-grid { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; } }
 .trial-card { --c: var(--brand); --soft: var(--brand-soft); position: relative; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow-sm); overflow: hidden; }
 .trial-card::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 5px; background: var(--c); }
 .trial-card.t-bexa { --c: var(--bexa); --soft: var(--bexa-soft); }

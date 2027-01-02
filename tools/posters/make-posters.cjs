@@ -43,8 +43,8 @@ const P = {
     shot: 'assets/img/gallery-goldexa/home.webp', phone: 'assets/img/gallery-goldexa/replace.webp', phoneWide: true,
     feats: ['بيع واستبدال في فاتورة واحدة', 'ناقصك كام جرام وهيكلفوك كام', 'سعر الجرام لكل عيار', 'مكسبك الحقيقي بعد التعويض', 'جرد بالباركود والوزن', 'حساب التجار بالجرام والفلوس'],
     badges: ['ذهب وفضة', 'البيع من غير إنترنت', 'عربي بالكامل'],
-    stepsTitle: 'جرّبه مجاناً 7 أيام', steps: ['امسح الكود وافتح الصفحة', 'اطلب نسختك على واتساب', 'نثبّته ونجهّز محلك معاك'],
-    wa: 'واتساب لطلب التجربة', url: 'nexamasr.com/goldexa', link: 'https://nexamasr.com/goldexa#download'
+    stepsTitle: 'جرّبه مجاناً 7 أيام', steps: ['امسح الكود وافتح الصفحة', 'حمّل Goldexa وثبّته', 'اعمل حساب المالك وابدأ'],
+    wa: 'واتساب للاستفسار والتركيب', url: 'nexamasr.com/goldexa', link: 'https://nexamasr.com/goldexa#download'
   }
 };
 
