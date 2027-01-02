@@ -13,10 +13,11 @@
   var page = document.body.getAttribute('data-page') || 'home';
 
   var SUGGEST = {
-    home: ['إيه الفرق بين Bexa وFoodexa وStorexa؟', 'أنهي برنامج يناسب محل ملابس؟', 'إزاي أحمّل النسخة التجريبية؟', 'البرامج بتشتغل من غير إنترنت؟'],
+    home: ['أنهي برنامج يناسب محل ذهب؟', 'أنهي برنامج يناسب محل ملابس؟', 'إزاي أحمّل النسخة التجريبية؟', 'البرامج بتشتغل من غير إنترنت؟'],
     bexa: ['تطبيق Bexa Owner بيعمل إيه؟', 'Bexa بيدعم المقاسات والألوان؟', 'إزاي أحمّل Bexa وأدخل عليه؟', 'ينفع أربط أكتر من فرع؟'],
     foodexa: ['Foodexa فيه منيو QR؟', 'إزاي أثبّت Foodexa؟', 'تطبيق الويتر بيعمل إيه؟', 'تطبيق المالك بيعرض إيه؟'],
     storexa: ['فيه تجربة مجانية للمتجر؟', 'إزاي أقلل الطلبات الوهمية؟', 'المتجر بيدعم InstaPay؟', 'أبدأ متجري إزاي؟'],
+    goldexa: ['يعني إيه الربح بعد التعويض؟', 'البرنامج بينبّهني لما سعر الذهب يتحرك؟', 'بيدعم الفضة والسبايك؟', 'إزاي أجرّب Goldexa؟'],
     videos: ['فين دروس شرح Bexa؟', 'إزاي أحمّل النسخة التجريبية؟', 'أنهي برنامج يناسب مطعم؟', 'إزاي أكلم الدعم؟'],
     updates: ['إيه الجديد في Bexa؟', 'إيه آخر تحديثات Foodexa؟', 'إزاي أربط Bexa بمتجر Storexa؟', 'إزاي أكلم الدعم؟'],
   };
@@ -74,7 +75,7 @@
   }
   function welcome() {
     log.innerHTML = '';
-    bubble('assistant', 'أهلاً بيك 👋 أنا مساعد Nexa. اسألني عن **Bexa POS** أو **Foodexa** أو **Storexa**: المميزات، التطبيقات، التحميل والتجربة، أو أنهي برنامج يناسب نشاطك.');
+    bubble('assistant', 'أهلاً بيك 👋 أنا مساعد Nexa. اسألني عن **Bexa POS** أو **Foodexa** أو **Storexa** أو **Goldexa**: المميزات، التطبيقات، التحميل والتجربة، أو أنهي برنامج يناسب نشاطك.');
     var chips = document.createElement('div'); chips.className = 'ai-chips';
     chips.innerHTML = suggestions.map(function (q) { return '<button type="button">' + esc(q) + '</button>'; }).join('');
     log.appendChild(chips);
@@ -114,18 +115,18 @@
     });
   }
   var STOP = ['ايه', 'إيه', 'هل', 'كام', 'ازاي', 'إزاي', 'في', 'من', 'على', 'عن', 'الى', 'الي', 'او', 'و', 'يا', 'انا', 'عايز', 'محتاج', 'ممكن', 'ده', 'دي', 'بتاع', 'بيدعم', 'فيه', 'مع', 'لو', 'اللي', 'هو', 'هي', 'what', 'how', 'is', 'the', 'a', 'do', 'does', 'can', 'i'];
-  var SYN = { 'سعر': ['سعر', 'اسعار'], 'اسعار': ['سعر', 'اسعار'], 'باقات': ['اسعار', 'باقه'], 'باقه': ['اسعار', 'باقه'], 'بكام': ['اسعار'], 'تكلفه': ['اسعار'], 'اشتراك': ['اسعار', 'اشتراك'], 'احمل': ['تحميل', 'حمل', 'تثبيت'], 'تحميل': ['تحميل', 'تثبيت'], 'اثبت': ['تثبيت', 'ثبت'], 'نت': ['انترنت'], 'مطعم': ['مطعم', 'foodexa'], 'كافيه': ['مطاعم', 'foodexa'], 'محل': ['محل', 'bexa'], 'ملابس': ['مقاسات', 'ملابس'], 'متجر': ['متجر', 'storexa'], 'اونلاين': ['اونلاين', 'storexa'] };
+  var SYN = { 'سعر': ['سعر', 'اسعار'], 'اسعار': ['سعر', 'اسعار'], 'باقات': ['اسعار', 'باقه'], 'باقه': ['اسعار', 'باقه'], 'بكام': ['اسعار'], 'تكلفه': ['اسعار'], 'اشتراك': ['اسعار', 'اشتراك'], 'احمل': ['تحميل', 'حمل', 'تثبيت'], 'تحميل': ['تحميل', 'تثبيت'], 'اثبت': ['تثبيت', 'ثبت'], 'نت': ['انترنت'], 'مطعم': ['مطعم', 'foodexa'], 'كافيه': ['مطاعم', 'foodexa'], 'محل': ['محل', 'bexa'], 'ملابس': ['مقاسات', 'ملابس'], 'متجر': ['متجر', 'storexa'], 'اونلاين': ['اونلاين', 'storexa'], 'ذهب': ['ذهب', 'goldexa'], 'دهب': ['ذهب', 'goldexa'], 'فضه': ['فضه', 'goldexa'], 'مجوهرات': ['ذهب', 'goldexa'] };
   function localAnswer(q) {
     return loadKb().then(function (list) {
       var words = norm(q).replace(/[؟?!.,،:]/g, ' ').split(/\s+/).map(function (w) { return w.replace(/^(و|ف|ب)?ال/, ''); })
         .filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; });
       var terms = [];
       words.forEach(function (w) { terms.push(w); (SYN[w] || []).forEach(function (s) { terms.push(norm(s)); }); });
-      var product = /bexa|بيكسا/.test(norm(q)) ? 'bexa' : /foodexa|فوديكسا|مطعم|كافيه/.test(norm(q)) ? 'foodexa' : /storexa|ستوريكسا|متجر|اونلاين/.test(norm(q)) ? 'storexa' : '';
+      var product = /goldexa|جولديكسا|ذهب|دهب|فضه|مجوهرات|صاغه/.test(norm(q)) ? 'goldexa' : /bexa|بيكسا/.test(norm(q)) ? 'bexa' : /foodexa|فوديكسا|مطعم|كافيه/.test(norm(q)) ? 'foodexa' : /storexa|ستوريكسا|متجر|اونلاين/.test(norm(q)) ? 'storexa' : '';
       var scored = list.map(function (c) {
         var s = 0;
         terms.forEach(function (t) { if (c.nh.indexOf(t) > -1) s += 4; else if (c.np.indexOf(t) > -1) s += 2; if (c.nt.indexOf(t) > -1) s += 1; });
-        if (product) s += (c.np + ' ' + c.nh).indexOf(product) > -1 ? 3 : (c.np + c.nh).match(/bexa|foodexa|storexa/) ? -3 : 0;
+        if (product) s += (c.np + ' ' + c.nh).indexOf(product) > -1 ? 3 : (c.np + c.nh).match(/bexa|foodexa|storexa|goldexa/) ? -3 : 0;
         if (/^(نص |الفيديوهات|من عملائنا)/.test(c.p)) s -= 2;
         return { c: c, s: s };
       }).filter(function (x) { return x.s > 3; }).sort(function (a, b) { return b.s - a.s; });
@@ -136,7 +137,7 @@
         var lines = x.c.t.split('\n');
         // price sections: keep plan names, prices and notes, skip the long feature bullets
         if (/^اسعار/.test(x.c.nh)) lines = lines.filter(function (l) { return !/^- /.test(l) || /ج\.م|٪|%/.test(l) || l.length < 24; });
-        var title = x.c.h === x.c.p || !x.c.p || /^نص /.test(x.c.p) || /Bexa|Foodexa|Storexa/.test(x.c.h) ? x.c.h : x.c.p + ' — ' + x.c.h;
+        var title = x.c.h === x.c.p || !x.c.p || /^نص /.test(x.c.p) || /Bexa|Foodexa|Storexa|Goldexa/.test(x.c.h) ? x.c.h : x.c.p + ' — ' + x.c.h;
         return '**' + title + '**\n' + lines.slice(0, 14).join('\n');
       }).join('\n\n');
     });

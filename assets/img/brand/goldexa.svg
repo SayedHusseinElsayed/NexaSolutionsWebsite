@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Goldexa mark: a gold ring with a cut diamond on a dark tile — the same drawing as the program's own icon. -->
+  <defs>
+    <linearGradient id="gx-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6DC93"/>
+      <stop offset="0.55" stop-color="#D3A23C"/>
+      <stop offset="1" stop-color="#94690F"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="#221F18"/>
+  <rect x="18" y="18" width="476" height="476" rx="118" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="4"/>
+  <path fill="url(#gx-gold)" fill-rule="evenodd" d="M194 190A138 138 0 1 0 318 190L290 217A98 98 0 1 1 222 217Z"/>
+  <path fill="url(#gx-gold)" d="M192 96 156 139H219ZM201 92H249L224 135ZM261 92H311L289 135ZM320 96 356 139H296ZM256 101 233 139H280ZM157 149H219L250 234ZM230 149H282L256 226ZM293 149H355L262 234Z"/>
+</svg>

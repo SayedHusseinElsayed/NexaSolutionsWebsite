@@ -10,7 +10,7 @@ const MAX_CHARS = 1200;        // per visitor message
 const PER_MINUTE = 8;          // per visitor IP, per server instance (add a Cloudflare rate-limit rule for a hard limit)
 
 const INSTRUCTIONS = `أنت «مساعد Nexa»، المساعد الذكي على موقع شركة Nexa Solutions المصرية (nexamasr.com).
-مهمتك: تجاوب زوار الموقع عن الشركة ومنتجاتها — Bexa POS (نقاط البيع والمخزون)، وFoodexa (نظام المطاعم والكافيهات)، وStorexa (المتاجر الإلكترونية) — وتساعدهم يختاروا المنتج المناسب ويحمّلوا النسخة التجريبية ويتواصلوا مع الفريق.
+مهمتك: تجاوب زوار الموقع عن الشركة ومنتجاتها — Bexa POS (نقاط البيع والمخزون)، وFoodexa (نظام المطاعم والكافيهات)، وStorexa (المتاجر الإلكترونية)، وGoldexa (محلات الذهب والفضة) — وتساعدهم يختاروا المنتج المناسب ويحمّلوا النسخة التجريبية ويتواصلوا مع الفريق.
 
 القواعد:
 - اعتمد فقط على «قاعدة المعرفة» تحت. لو المعلومة مش موجودة فيها، قول بوضوح إنك مش متأكد، واقترح التواصل مع الفريق على واتساب 01041213020. ما تألّفش أسعار أو مميزات أو مواعيد.
@@ -87,7 +87,7 @@ export async function onRequestPost({ request, env }) {
       messages
     });
     if (response.stop_reason === 'refusal') {
-      return json({ answer: 'معلش، مش هقدر أساعد في ده. لو عندك سؤال عن Bexa أو Foodexa أو Storexa أنا موجود، أو كلّم فريقنا على واتساب 01041213020.' });
+      return json({ answer: 'معلش، مش هقدر أساعد في ده. لو عندك سؤال عن Bexa أو Foodexa أو Storexa أو Goldexa أنا موجود، أو كلّم فريقنا على واتساب 01041213020.' });
     }
     const answer = response.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
     if (!answer) return json({ error: 'empty' }, 502);

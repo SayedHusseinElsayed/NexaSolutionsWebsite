@@ -1,9 +1,9 @@
-// Latest desktop release — Cloudflare Pages Function: GET /api/latest?product=bexa|bexa-win7|foodexa
+// Latest desktop release — Cloudflare Pages Function: GET /api/latest?product=bexa|bexa-win7|foodexa|goldexa
 // Reads latest.yml on the updates server (the file the apps' auto-update reads) and returns
 // { product, version, file, url, size } so the trial download card always offers the newest
 // installer, even before data.js is updated. The card keeps data.js's link if this fails.
 const UPDATES = 'https://updates.nexamasr.com';
-const PRODUCTS = ['bexa', 'bexa-win7', 'foodexa'];
+const PRODUCTS = ['bexa', 'bexa-win7', 'foodexa', 'goldexa'];
 
 export async function onRequestGet({ request }) {
   const product = new URL(request.url).searchParams.get('product');

@@ -12,6 +12,8 @@
 | `foodexa.html` | Foodexa (كان Nexa Rest) — المميزات، التطبيقات الثلاثة، الصور، الفيديوهات |
 | `foodexa-gallery.html` | معرض صور Foodexa — نفس نظام معرض Bexa بالظبط، وصوره في `assets/img/gallery-foodexa/` |
 | `storexa.html` | Storexa (منصة المتاجر الإلكترونية) — المميزات، الربط مع Bexa، متاجر تجريبية، الأسعار |
+| `goldexa.html` | Goldexa (محلات الذهب والفضة) — المميزات، حاسبة «كسبت كام بجد؟» (`assets/js/goldexa.js`)، الصور، طلب التجربة. لسه من غير رابط تحميل: `trialRequest` في `data.js` بيعرض كارت «اطلب على واتساب». بعد نشر المثبّت ضيف `trial` مكانه، وشيل `request` من `tools/gallery.mjs` |
+| `goldexa-gallery.html` | معرض صور Goldexa — نفس نظام معرض Bexa، وصوره في `assets/img/gallery-goldexa/` |
 | `customers.html` | عملاؤنا — كل العملاء من `customers` في `data.js` مع تصفية حسب المنتج (`?product=bexa` أو `foodexa` أو `storexa`) |
 | `videos.html` | مكتبة الفيديوهات مع تصفية حسب المنتج والنوع |
 | `pos-system-egypt` و`supermarket-pos-system` و`restaurant-pos-system` و`cafe-pos-system` و`online-store-egypt` | صفحات إنجليزي للي بيبحث بالإنجليزي، بتتولّد من `tools/solutions-en.mjs` (و`tools/lastmod.json` بيحفظ تاريخ تعديل كل صفحة لـ `sitemap.xml`) |

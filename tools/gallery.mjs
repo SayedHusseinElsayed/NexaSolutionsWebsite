@@ -1,7 +1,7 @@
-// Content of the gallery pages (/bexa-gallery and /foodexa-gallery). One entry per picture, in display order.
+// Content of the gallery pages (/bexa-gallery, /foodexa-gallery and /goldexa-gallery). One entry per picture, in display order.
 // Files in the gallery's `dir`: <slug>.webp (full), <slug>-sm.webp (card), <slug>-share.jpg (1200x630 link preview).
 // Phone screenshots have a slug that starts with app-.
-// All pictures show made-up demo businesses («بوتيك الأناقة», «مطعم الشيف») — never use a real customer's data here.
+// All pictures show made-up demo businesses («بوتيك الأناقة», «مطعم الشيف»، «مجوهرات المثال») — never use a real customer's data here.
 const BEXA_GROUPS = [
   ['sell', 'البيع والكاشير'],
   ['stats', 'لوحة التحكم والأرباح'],
@@ -93,6 +93,38 @@ const FOODEXA_SHOTS = [
   ['home', 'look', 'شاشة الكروت', 'كل أقسام البرنامج قدامك، وكل قسم بلونه.'],
 ];
 
+const GOLDEXA_GROUPS = [
+  ['sell', 'البيع والأسعار'],
+  ['stats', 'الأرباح والفلوس'],
+  ['stock', 'البضاعة والجرد'],
+  ['people', 'العملاء والتجار'],
+  ['look', 'الشكل والإعدادات'],
+];
+
+const GOLDEXA_SHOTS = [
+  ['home', 'stats', 'الشاشة الرئيسية', 'سعر الذهب والفضة ومبيعات اليوم وأرباحه من أول نظرة.'],
+  ['sale', 'sell', 'البيع والاستبدال', 'الجديد والقديم في فاتورة واحدة، والزبون يدفع كام بيظهر على طول.'],
+  ['replace', 'stats', 'رصيد التعويض', 'ناقصك كام جرام من كل عيار، وهيكلفوك كام النهارده.'],
+  ['reports', 'stats', 'تقرير الأرباح', 'الربح على الورق، واللي يفضلك بعد ما تعوّض الجرامات.'],
+  ['alert', 'sell', 'تنبيه سعر السوق', 'السعر اتحرك؟ التنبيه بيظهر في أي شاشة إنت فيها.'],
+  ['stock', 'stock', 'المخزون', 'كل قطعة بوزنها وعيارها وسعرها النهارده وتكلفتها.'],
+  ['prices', 'sell', 'أسعار الجرام', 'اكتب سعر عيار واحد، والباقي يتحسب لوحده.'],
+  ['stocktake', 'stock', 'الجرد بالباركود', 'اقرا القطع صينية صينية واعرف الناقص.'],
+  ['invoice', 'sell', 'الفاتورة', 'الوزن والعيار وسعر الجرام والمصنعية بالتفصيل للزبون.'],
+  ['supplier', 'people', 'حساب التاجر', 'عليك كام جرام وكام جنيه، كل واحد لوحده.'],
+  ['closing', 'stats', 'قفل اليوم', 'عدّ الفلوس واوزن الجرامات، والفرق يظهر قدامك.'],
+  ['calculator', 'sell', 'حاسبة الزبون', 'رد على «دي بكام؟» من غير ما تسجّل حاجة.'],
+  ['grams', 'stock', 'دفتر الجرامات', 'كل جرام دخل أو خرج، وسببه، ومين سجّله.'],
+  ['customer', 'people', 'حساب العميل', 'العربون والبيع على الحساب والرصيد بعد كل حركة.'],
+  ['money', 'stats', 'الخزن والمصروفات', 'كاش وفيزا ومحفظة، وكل حركة باسم اللي عملها.'],
+  ['invoices', 'sell', 'الفواتير', 'فواتير اليوم وملخصها: اتباع كام واشتريت قديم كام.'],
+  ['roles', 'people', 'صلاحيات الموظفين', 'حدد كل دور يشوف إيه ويعمل إيه.'],
+  ['receipt', 'look', 'تصميم الفاتورة', 'لوجو محلك وشروطك، وشايف الفاتورة وإنت بتغيّر.'],
+  ['dark-home', 'look', 'الوضع الغامق', 'أريح لعينك في الشغل بالليل.'],
+  ['dark-sale', 'look', 'البيع بالوضع الغامق', 'نفس شاشة البيع بألوان هادية.'],
+  ['guide', 'look', 'دليل الاستخدام', 'كل شاشة مشروحة بالصور جوه البرنامج.'],
+];
+
 export const GALLERIES = [
   {
     key: 'bexa', name: 'Bexa', dir: 'assets/img/gallery/', color: '#1d4ed8', cover: 'dashboard',
@@ -109,5 +141,14 @@ export const GALLERIES = [
     inside: 'الكاشير والطاولات والمطبخ ومنيو QR وتطبيقات الموبايل',
     intro: 'صور حقيقية من البرنامج وتطبيقات الموبايل، ببيانات مطعم تجريبي.',
     groups: FOODEXA_GROUPS, shots: FOODEXA_SHOTS,
+  },
+  {
+    key: 'goldexa', name: 'Goldexa', dir: 'assets/img/gallery-goldexa/', color: '#0c2f2a', cover: 'home',
+    request: true,   // the trial is asked for on WhatsApp (data.js: trialRequest); remove once there is a download
+    title: 'صور برنامج Goldexa | شاشات برنامج محلات الذهب والفضة',
+    desc: 'شوف شاشات برنامج Goldexa لمحلات الذهب والفضة: البيع والاستبدال وأسعار الجرام ورصيد التعويض والجرد وحساب التجار والأرباح، وشارك أي صورة على واتساب.',
+    inside: 'البيع والاستبدال والأسعار والجرد والأرباح',
+    intro: 'صور حقيقية من البرنامج، ببيانات محل ذهب تجريبي.',
+    groups: GOLDEXA_GROUPS, shots: GOLDEXA_SHOTS,
   },
 ];

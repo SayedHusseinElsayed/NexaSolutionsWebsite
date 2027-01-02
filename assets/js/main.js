@@ -66,7 +66,10 @@
     droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/>',
     wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
     roller: '<rect x="2" y="2" width="16" height="6" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="16" width="4" height="6" rx="1"/>',
-    home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'
+    home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    scale: '<path d="M12 3v18M7 21h10M4 7h2c2 0 4-1 6-2 2 1 4 2 6 2h2"/><path d="m5 7-3 8a5 5 0 0 0 6 0zM19 7l-3 8a5 5 0 0 0 6 0z"/>',
+    target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
   };
   var sprite = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">' +
     Object.keys(ICONS).map(function (k) { return '<symbol id="i-' + k + '" viewBox="0 0 24 24">' + ICONS[k] + '</symbol>'; }).join('') + '</svg>';
@@ -106,6 +109,7 @@
     ['bexa.html', 'Bexa POS', 'bexa'],
     ['foodexa.html', 'Foodexa', 'foodexa'],
     ['storexa.html', 'Storexa', 'storexa'],
+    ['goldexa.html', 'Goldexa', 'goldexa'],
     ['videos.html', 'الفيديوهات', 'videos'],
     ['customers.html', 'عملاؤنا', 'customers'],
     ['updates.html', 'التحديثات', 'updates'],
@@ -182,7 +186,7 @@
         '<a href="' + D.facebook + '" target="_blank" rel="noopener" aria-label="فيسبوك">' + icon('facebook') + '</a>' +
         '<a href="tel:' + D.phone + '" aria-label="اتصل بنا">' + icon('phone') + '</a></div></div>' +
         '<div><h4>منتجاتنا</h4><ul>' + Object.keys(P).map(function (k) { return '<li><a href="' + P[k].page + '">' + P[k].name + '</a></li>'; }).join('') + '</ul></div>' +
-        '<div><h4>روابط</h4><ul><li><a href="bexa-gallery.html">صور برنامج Bexa</a></li><li><a href="foodexa-gallery.html">صور برنامج Foodexa</a></li><li><a href="videos.html">الفيديوهات والشروحات</a></li><li><a href="solutions.html">حلول حسب النشاط</a></li><li><a href="updates.html">آخر التحديثات</a></li>' + (D.reviewsUrl ? '<li><a href="' + D.reviewsUrl + '/">تقييمات العملاء</a></li>' : '') + (D.googleReviews ? '<li><a href="' + esc(D.googleReviews) + '" target="_blank" rel="noopener">تقييماتنا على جوجل</a></li>' : '') + '<li><a href="customers.html">عملاؤنا</a></li><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li><li><a href="pos-system-egypt.html" lang="en" hreflang="en">English</a></li></ul></div>' +
+        '<div><h4>روابط</h4><ul><li><a href="bexa-gallery.html">صور برنامج Bexa</a></li><li><a href="foodexa-gallery.html">صور برنامج Foodexa</a></li><li><a href="goldexa-gallery.html">صور برنامج Goldexa</a></li><li><a href="videos.html">الفيديوهات والشروحات</a></li><li><a href="solutions.html">حلول حسب النشاط</a></li><li><a href="updates.html">آخر التحديثات</a></li>' + (D.reviewsUrl ? '<li><a href="' + D.reviewsUrl + '/">تقييمات العملاء</a></li>' : '') + (D.googleReviews ? '<li><a href="' + esc(D.googleReviews) + '" target="_blank" rel="noopener">تقييماتنا على جوجل</a></li>' : '') + '<li><a href="customers.html">عملاؤنا</a></li><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li><li><a href="pos-system-egypt.html" lang="en" hreflang="en">English</a></li></ul></div>' +
         '<div><h4>تواصل معنا</h4><ul><li><a href="tel:' + D.phone + '" dir="ltr">' + D.phone + '</a></li>' +
         (D.email ? '<li><a href="mailto:' + D.email + '">' + D.email + '</a></li>' : '') +
         '<li>' + D.address + '</li><li><a href="' + wa() + '" target="_blank" rel="noopener">واتساب</a></li></ul></div>' +
@@ -200,7 +204,7 @@
   }
 
   /* floating WhatsApp */
-  var waText = { bexa: 'مرحباً، أريد الاستفسار عن برنامج Bexa POS', foodexa: 'مرحباً، أريد الاستفسار عن نظام Foodexa للمطاعم', storexa: 'مرحباً، أريد عمل متجر إلكتروني على Storexa' }[page] || 'مرحباً Nexa Solutions، أريد الاستفسار عن منتجاتكم';
+  var waText = { bexa: 'مرحباً، أريد الاستفسار عن برنامج Bexa POS', foodexa: 'مرحباً، أريد الاستفسار عن نظام Foodexa للمطاعم', storexa: 'مرحباً، أريد عمل متجر إلكتروني على Storexa', goldexa: 'مرحباً، عندي محل ذهب وأريد الاستفسار عن برنامج Goldexa' }[page] || 'مرحباً Nexa Solutions، أريد الاستفسار عن منتجاتكم';
   if (EN) waText = 'Hello Nexa Solutions';
   document.body.insertAdjacentHTML('beforeend', '<a class="wa-float" href="' + wa(waText) + '" target="_blank" rel="noopener" aria-label="' + (EN ? 'Chat with us on WhatsApp' : 'تواصل معنا على واتساب') + '">' + icon('whatsapp') + '</a>');
   document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa(a.getAttribute('data-wa') || waText); a.target = '_blank'; a.rel = 'noopener'; });
@@ -218,9 +222,18 @@
   /* ---------- Free-trial download cards: <div data-trial="bexa" [data-compact]> ---------- */
   document.querySelectorAll('[data-trial]').forEach(function (box) {
     var key = box.getAttribute('data-trial'), p = P[key], t = p && p.trial;
+    if (!t && p && p.trialRequest) {          // no public installer yet: ask for it on WhatsApp
+      box.className = 'trial-card t-' + key + ' reveal';
+      box.innerHTML =
+        '<div class="trial-top"><img src="' + esc(p.logo) + '" alt="" width="56" height="56"><div><h3>نسخة ' + esc(p.name) + ' التجريبية</h3>' +
+          '<div class="trial-meta"><span>' + icon('windows') + 'Windows 10 / 11</span><span>' + icon('gift') + esc(p.trialRequest.days) + ' أيام مجاناً</span></div></div></div>' +
+        '<ol class="trial-steps">' + p.trialRequest.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+        '<div class="trial-actions"><a class="btn btn-wa" href="' + wa('مرحباً، عايز أجرّب برنامج ' + p.name + ' في محلي.\nاسم المحل: \nالمدينة: \nالشغل (ذهب / فضة / الاتنين): ') + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'اطلب النسخة التجريبية</a></div>';
+      return;
+    }
     if (!t) { box.remove(); return; }
     var compact = box.hasAttribute('data-compact');
-    var login = '<div class="trial-login"><div class="trial-login-head">' + icon('key') + 'بيانات الدخول التجريبية</div>' +
+    var login = !t.login ? '' : '<div class="trial-login"><div class="trial-login-head">' + icon('key') + 'بيانات الدخول التجريبية</div>' +
       t.login.map(function (r) {
         var inParens = r[1].match(/\(([^)]+)\)/);          // 'المدير العام (admin)' → copies 'admin'
         var copyValue = inParens ? inParens[1] : r[1];
@@ -316,12 +329,13 @@
     var key = box.getAttribute('data-share'), p = P[key];
     if (!p) { box.remove(); return; }
     var url = shareUrl(key), poster = 'assets/img/share/' + key + '-poster.png';
-    var text = p.name + ' — ' + p.tagline + '\nكل التفاصيل والنسخة التجريبية والفيديوهات:';
+    var hasVideos = (D.videos || []).some(function (v) { return v.product === key; });
+    var text = p.name + ' — ' + p.tagline + '\nكل التفاصيل والنسخة التجريبية' + (hasVideos ? ' والفيديوهات' : '') + ':';
     box.className = 'share-card t-' + key + ' reveal';
     box.innerHTML =
       '<button type="button" class="share-poster" data-zoom="' + poster + '" data-title="بطاقة ' + esc(p.name) + '"><img src="' + poster + '" alt="بطاقة تعريف ' + esc(p.name) + '" loading="lazy" width="1080" height="1350"></button>' +
       '<div class="share-body"><span class="eyebrow">شارك ' + esc(p.name) + '</span><h2 class="title">ابعت ' + esc(p.name) + ' لأي حد بيسأل</h2>' +
-        '<p>صورة واحدة فيها أهم المميزات وخطوات التجربة وكود QR يفتح الصفحة دي. ابعتها على واتساب أو انشرها على فيسبوك — واللي يفتح الرابط يلاقي كل التفاصيل والفيديوهات والتحميل.</p>' +
+        '<p>صورة واحدة فيها أهم المميزات وخطوات التجربة وكود QR يفتح الصفحة دي. ابعتها على واتساب أو انشرها على فيسبوك — واللي يفتح الرابط يلاقي كل التفاصيل' + (hasVideos ? ' والفيديوهات والتحميل' : ' والصور وطلب التجربة') + '.</p>' +
         '<div class="share-link"><code dir="ltr">' + esc(url.replace(/^https?:\/\//, '')) + '</code><button type="button" class="copy" data-copy="' + esc(url) + '" aria-label="نسخ الرابط">' + icon('copy') + '</button></div>' +
         '<div class="share-actions">' +
           '<a class="btn btn-wa" href="https://wa.me/?text=' + encodeURIComponent(text + '\n' + url) + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'شارك على واتساب</a>' +

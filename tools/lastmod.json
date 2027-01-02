@@ -1,7 +1,7 @@
 {
  "": {
-  "hash": "65efe5576699",
-  "date": "2026-12-31"
+  "hash": "4af0c4241eab",
+  "date": "2027-01-02"
  },
  "bexa": {
   "hash": "a00ae1a656c9",
@@ -23,13 +23,21 @@
   "hash": "5ae1cc488aa8",
   "date": "2026-12-26"
  },
+ "goldexa": {
+  "hash": "4d9083d293c7",
+  "date": "2027-01-02"
+ },
+ "goldexa-gallery": {
+  "hash": "f190b6d2849c",
+  "date": "2027-01-02"
+ },
  "customers": {
   "hash": "5a2f408e1aed",
   "date": "2026-12-31"
  },
  "solutions": {
-  "hash": "bf094ae01887",
-  "date": "2026-12-31"
+  "hash": "ca35fcb09783",
+  "date": "2027-01-02"
  },
  "cashier-program": {
   "hash": "2e5811de53f8",
@@ -112,8 +120,8 @@
   "date": "2026-12-26"
  },
  "updates": {
-  "hash": "93a39f245677",
-  "date": "2026-12-29"
+  "hash": "e980ac9d9a67",
+  "date": "2027-01-02"
  },
  "videos": {
   "hash": "4317c44229b5",

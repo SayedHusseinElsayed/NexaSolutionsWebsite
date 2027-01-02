@@ -1,5 +1,5 @@
 /* =========================================================================
-   Product galleries (/bexa-gallery, /foodexa-gallery): filters, full-screen viewer and sharing.
+   Product galleries (/bexa-gallery, /foodexa-gallery, /goldexa-gallery): filters, full-screen viewer and sharing.
    Without JavaScript the cards are plain links to each picture's own page.
    ========================================================================= */
 (function () {

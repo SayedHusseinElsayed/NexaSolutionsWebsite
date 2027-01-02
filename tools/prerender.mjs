@@ -25,7 +25,7 @@ export function prerender(OUT) {
       const type = (a.match(/data-type="(\w+)"/) || [])[1];
       return ul(limited(D.videos.filter((v) => (!key || v.product === key) && (!type || v.type === type)), a).map((v) => `<b>${esc(v.title)}</b>${v.desc ? ': ' + esc(v.desc) : ''}`));
     },
-    trial: (key) => { const t = P[key].trial; return `<p><a href="${esc(t.url)}">تحميل النسخة التجريبية من ${esc(P[key].name)}</a> — الإصدار ${esc(t.version)}، ${esc(t.size)}، تجربة ${t.days} أيام مجاناً.</p>`; }
+    trial: (key) => { const t = P[key].trial, r = P[key].trialRequest; if (!t) return r ? `<p><a href="https://wa.me/${D.whatsapp}">اطلب نسخة ${esc(P[key].name)} التجريبية على واتساب</a> — ${r.days} أيام مجاناً.</p>` + ul(r.steps.map(esc)) : ''; return `<p><a href="${esc(t.url)}">تحميل النسخة التجريبية من ${esc(P[key].name)}</a> — الإصدار ${esc(t.version)}، ${esc(t.size)}، تجربة ${t.days} أيام مجاناً.</p>`; }
   };
 
   const link = (href, text) => `<a href="${href}">${esc(text)}</a>`;

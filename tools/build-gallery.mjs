@@ -1,4 +1,4 @@
-// Builds the product galleries from tools/gallery.mjs, one per product (bexa, foodexa):
+// Builds the product galleries from tools/gallery.mjs, one per product (bexa, foodexa, goldexa):
 //   <product>-gallery.html              the page itself (site root, in the sitemap)
 //   dist/<product>-gallery-<slug>.html  the same page opened on one picture, with that picture as the
 //                                       WhatsApp/Facebook preview. Written by build-site.mjs, not kept in git.
@@ -71,7 +71,7 @@ export function page(g, open = '') {
         <p>${g.intro} اضغط على أي صورة عشان تكبّرها، أو ابعتها لحد على واتساب.</p>
         <div class="gx-actions">
           <a class="btn btn-wa" href="${esc('https://wa.me/?text=' + encodeURIComponent(all))}" target="_blank" rel="noopener"><i data-i="whatsapp"></i> ابعت المعرض كله</a>
-          <a class="btn btn-ghost-light" href="${g.key}.html#download"><i data-i="download"></i> حمّل النسخة التجريبية</a>
+          <a class="btn btn-ghost-light" href="${g.key}.html#download"><i data-i="${g.request ? 'gift' : 'download'}"></i> ${g.request ? 'اطلب' : 'حمّل'} النسخة التجريبية</a>
         </div>
       </div>
     </section>
@@ -87,7 +87,7 @@ ${g.shots.map(card(g)).join('\n')}
         </div>
         <div class="cta-band gx-cta">
           <div><h2>عجبك الشكل؟ جرّبه بنفسك</h2><p>نسخة تجريبية 7 أيام بكل المميزات، وفريقنا معاك على واتساب.</p></div>
-          <div class="actions"><a class="btn btn-lime" href="${g.key}.html#download"><i data-i="download"></i> حمّل التجربة</a><a class="btn btn-ghost-light" data-wa="مرحباً، شفت صور برنامج ${g.name} وعايز أعرف التفاصيل" href="#"><i data-i="whatsapp"></i> كلّمنا</a></div>
+          <div class="actions"><a class="btn btn-lime" href="${g.key}.html#download"><i data-i="${g.request ? 'gift' : 'download'}"></i> ${g.request ? 'اطلب' : 'حمّل'} التجربة</a><a class="btn btn-ghost-light" data-wa="مرحباً، شفت صور برنامج ${g.name} وعايز أعرف التفاصيل" href="#"><i data-i="whatsapp"></i> كلّمنا</a></div>
         </div>
       </div>
     </section>

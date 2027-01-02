@@ -51,7 +51,21 @@ window.NEXA = {
         ]
       } },
     storexa: { name: 'Storexa',  ar: 'ستوريكسا', page: 'storexa.html', logo: 'assets/img/brand/storexa.svg', color: 'storexa',
-      tagline: 'متجرك الإلكتروني في مصر: دفع عند الاستلام بدون خسارة، InstaPay، وشحن لكل محافظة' }
+      tagline: 'متجرك الإلكتروني في مصر: دفع عند الاستلام بدون خسارة، InstaPay، وشحن لكل محافظة' },
+    goldexa: { name: 'Goldexa',  ar: 'جولديكسا', page: 'goldexa.html', logo: 'assets/img/brand/goldexa.svg', color: 'goldexa',
+      tagline: 'برنامج محلات الذهب والفضة: بيع واستبدال، وحسابات بالجرام والجنيه، ومكسبك الحقيقي بعد التعويض',
+      // No public installer yet, so the card asks for the trial on WhatsApp. Once it is on the updates server
+      // (Goldexa: npm run release), add a `trial` like the ones above (no `login`: the owner account is made on
+      // first run) and the download card replaces this one.
+      trialRequest: {
+        days: 7,
+        steps: [
+          'ابعتلنا على واتساب اسم محلك، وشغلك ذهب ولا فضة ولا الاتنين.',
+          'نبعتلك البرنامج ونثبّته معاك، ونظبط الطابعة والميزان وقارئ الباركود.',
+          'نسجّل معاك الرصيد الافتتاحي: القطع والجرامات والفلوس وحسابات التجار.',
+          'تشتغل 7 أيام على البرنامج والدفتر مع بعض، وتقارن بنفسك.'
+        ]
+      } }
   },
 
   /* ---------------------------------------------------------------------
@@ -108,10 +122,11 @@ window.NEXA = {
      UPDATES — the «آخر التحديثات» page (updates.html) and the home section.
      Newest first. Customer-facing wording only: no internal security
      details, prices or plans.
-     { date: 'YYYY-MM-DD', product: 'bexa'|'foodexa'|'storexa'|'nexa',
+     { date: 'YYYY-MM-DD', product: 'bexa'|'foodexa'|'storexa'|'goldexa'|'nexa',
        title, body, tag: 'new'|'improved' (optional, default 'new') }
      --------------------------------------------------------------------- */
   updates: [
+    { date: '2027-01-02', product: 'goldexa', title: 'منتج جديد لمحلات الذهب والفضة', body: 'بيع واستبدال وشراء قديم في فاتورة واحدة، وسعر الجرام لكل عيار، وجرد بالباركود والوزن، وحساب التجار بالجرام والفلوس. وبعد كل بيعة تعرف مكسبك الحقيقي، وناقصك كام جرام وهيكلفوك كام.', tag: 'new' },
     { date: '2026-12-29', product: 'bexa', title: 'Bexa بقى بيشتغل على ويندوز 7 و8', body: 'لو جهاز المحل قديم وعليه ويندوز 7 أو 8، بقى ليه نسخة مخصوصة بنفس المميزات. حمّلها من صفحة البرنامج، من تحت زرار التحميل.', tag: 'new' },
     { date: '2026-12-28', product: 'foodexa', title: 'Foodexa 1.9.3: إصلاح طلبات منيو الـ QR', body: 'طلب الزبون من منيو الـ QR على شبكة المطعم، ونداء الويتر وطلب الحساب، بيوصلوا للكاشير على طول. والطاولة بتفضى عادي بعد المرتجع الجزئي، وحالات الطلب في المبيعات كلها بالعربي.', tag: 'improved' },
     { date: '2026-12-28', product: 'bexa', title: 'Bexa 1.3.78: شاشة المبيعات أسرع وتقرير الضريبة أدق', body: 'لو عندك فواتير كتير، شاشة المبيعات بتفتح أسرع، وإضافة الأصناف واستيرادها كمان. وتقرير الضريبة بقى يخصم ضريبة المرتجعات، ومرتجع الصنف المجمّع بيرجّع للمخزن نفس المكونات اللي خرجت وقت البيع.', tag: 'improved' },

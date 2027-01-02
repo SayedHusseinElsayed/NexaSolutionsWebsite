@@ -348,12 +348,13 @@ ${foot.replace(/.*assistant\.js.*\n/, '')}`;
 }
 
 function linksGrid(indent) {
-  return [...SOLUTIONS, ...GUIDES].map((s) => solLink(s, indent)).join('\n');
+  const gold = { product: 'goldexa', slug: 'goldexa', keyword: 'برنامج محلات ذهب وفضة', sub: 'الذهب والفضة والمجوهرات' };
+  return [...SOLUTIONS, gold, ...GUIDES].map((s) => solLink(s, indent)).join('\n');
 }
 
 function hub() {
   const url = `${SITE}/solutions`;
-  const description = 'برامج كاشير وإدارة لكل نشاط في مصر: سوبر ماركت، محلات ملابس، موبايلات، مكتبات، عطور، منظفات، أثاث، مطاعم، وكافيهات — من Nexa Solutions. اختار نشاطك وجرّب مجاناً.';
+  const description = 'برامج كاشير وإدارة لكل نشاط في مصر: سوبر ماركت، محلات ملابس، موبايلات، مكتبات، عطور، منظفات، أثاث، ذهب وفضة، مطاعم، وكافيهات — من Nexa Solutions. اختار نشاطك وجرّب مجاناً.';
   const jsonld = [
     {
       '@context': 'https://schema.org', '@type': 'ItemList', name: 'حلول Nexa Solutions حسب النشاط',
@@ -440,7 +441,8 @@ const PAGE_LD = {
   'index.html': () => [ORG, { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Nexa Solutions', url: SITE + '/', inLanguage: 'ar', publisher: { '@id': SITE + '/#org' } }],
   'bexa.html': () => [ORG, productLd('bexa', 'bexa.html')],
   'foodexa.html': () => [ORG, productLd('foodexa', 'foodexa.html')],
-  'storexa.html': () => [ORG, productLd('storexa', 'storexa.html')]
+  'storexa.html': () => [ORG, productLd('storexa', 'storexa.html')],
+  'goldexa.html': () => [ORG, productLd('goldexa', 'goldexa.html')]
 };
 let ldPages = 0;
 for (const [file, build] of Object.entries(PAGE_LD)) {
@@ -464,7 +466,7 @@ const today = new Date().toISOString().slice(0, 10);
 const prev = fs.existsSync(path.join(ROOT, LASTMOD)) ? JSON.parse(read(LASTMOD)) : {};
 const lastmod = {};
 const urls = [
-  ['', '1.0'], ['bexa', '0.9'], ['bexa-gallery', '0.8'], ['foodexa', '0.9'], ['foodexa-gallery', '0.8'], ['storexa', '0.9'], ['customers', '0.8'], ['solutions', '0.8'],
+  ['', '1.0'], ['bexa', '0.9'], ['bexa-gallery', '0.8'], ['foodexa', '0.9'], ['foodexa-gallery', '0.8'], ['storexa', '0.9'], ['goldexa', '0.9'], ['goldexa-gallery', '0.8'], ['customers', '0.8'], ['solutions', '0.8'],
   ...SOLUTIONS.map((s) => [s.slug, '0.8']),
   ...GUIDES.map((g) => [g.slug, '0.8']),
   ...SOLUTIONS_EN.map((s) => [s.slug, '0.8']),
@@ -492,8 +494,8 @@ write('llms.txt', `# Nexa Solutions
 
 - الهاتف وواتساب: ${D.phone} (https://wa.me/${D.whatsapp})
 - فيسبوك: ${D.facebook}
-- الأسعار: عرض سعر على واتساب حسب عدد الأجهزة والفروع. Bexa وFoodexa ليهم تجربة مجانية ${P.bexa.trial.days} أيام.
-- Bexa وFoodexa بيشتغلوا على ويندوز، والبيع شغال من غير إنترنت.
+- الأسعار: عرض سعر على واتساب حسب عدد الأجهزة والفروع. Bexa وFoodexa ليهم تجربة مجانية ${P.bexa.trial.days} أيام، وتجربة Goldexa (${P.goldexa.trialRequest.days} أيام) بتتطلب على واتساب.
+- Bexa وFoodexa وGoldexa بيشتغلوا على ويندوز، والبيع شغال من غير إنترنت.
 
 ## المنتجات
 ${Object.entries(P).map(([k, p]) => item(p.name, k, p.tagline)).join('\n')}

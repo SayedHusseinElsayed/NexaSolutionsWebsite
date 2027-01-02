@@ -60,11 +60,13 @@ for (const [k, p] of Object.entries(D.products)) {
 - الملف: ${t.file} — الإصدار ${t.version} — Windows 10/11 64-bit${t.win7 ? `
 - نسخة ويندوز 7 و8: ${t.win7.url}` : ''}
 - مدة التجربة: ${t.days} أيام مجاناً بكل المميزات
-- بيانات الدخول التجريبية: ${t.login.map(r => `${r[0]}: ${r[1]}`).join('، ')}
-${t.requires ? '- متطلب مهم: ' + t.requires + '\n' : ''}- خطوات التثبيت:
+${t.login ? `- بيانات الدخول التجريبية: ${t.login.map(r => `${r[0]}: ${r[1]}`).join('، ')}
+` : ''}${t.requires ? '- متطلب مهم: ' + t.requires + '\n' : ''}- خطوات التثبيت:
 ${t.steps.map((s, i) => `  ${i + 1}. ${s}`).join('\n')}
 - الملف بيتحمّل مباشرة من سيرفر Nexa. لو ظهرت رسالة حماية Windows: «More info» ثم «Run anyway».
 - خطوات التثبيت بالصور على: ${SITE}/${k}#download`);
+  } else if (p.trialRequest) {
+    out.push(`## تجربة ${p.name} مجاناً\n- ${p.trialRequest.days} أيام، وبتتطلب على واتساب https://wa.me/${D.whatsapp}\n${p.trialRequest.steps.map((s, i) => `  ${i + 1}. ${s}`).join('\n')}`);
   }
 }
 
@@ -90,7 +92,7 @@ for (const [k, a] of Object.entries(A)) {
 // No prices or plans on the site: the assistant sends price questions to WhatsApp (knowledge/notes.md).
 
 // pages
-for (const [file, title] of [['index.html', 'الصفحة الرئيسية'], ['bexa.html', 'صفحة Bexa POS'], ['foodexa.html', 'صفحة Foodexa'], ['storexa.html', 'صفحة Storexa']]) {
+for (const [file, title] of [['index.html', 'الصفحة الرئيسية'], ['bexa.html', 'صفحة Bexa POS'], ['foodexa.html', 'صفحة Foodexa'], ['storexa.html', 'صفحة Storexa'], ['goldexa.html', 'صفحة Goldexa']]) {
   out.push(`## نص ${title} (${SITE}/${file === 'index.html' ? '' : file.replace('.html', '')})\n` + pageText(file).replace(/^# /gm, '### ').replace(/^## /gm, '### '));
 }
 
